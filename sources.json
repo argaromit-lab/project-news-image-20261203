@@ -12,7 +12,7 @@
   "datePolicy": "Events on 3 December in any local timezone qualify. Reports of older events are excluded unless a genuinely new action occurred. Unknown publication times stay null; a dated source is not assigned an invented midnight timestamp.",
   "expectedStoryCount": 43,
   "additionalEvidence": "additional-news.js contains the twenty added story records and nineteen additional named sources. Runtime rendering binds these to the same edition.",
-  "typographyPolicy": "User-requested white-on-red date header and taller lead: 36px main headline, 18px lead summary, three 13px lead paragraphs. Preserve 43 stories with ten compact illustrated supports (16px headlines, 10px summaries) and a three-column single-line index of 32 stories (13px headlines, 10px metadata). Map legend 14px in two columns, coverage note 10px. All sizes refer to the 1024 export. R/C/O abbreviate reported/corroborated/official; thumbnail review promises hierarchy, not full brief readability.",
+  "typographyPolicy": "User-selected layout: white-on-red date header, a tall lead spanning the two left grid columns, short map panel three cards wide at top right, six supports in three columns and two rows directly below it. Main headline 36px, summary 18px, three paragraphs 13px; lead image 335px high. Supports use 18px headlines, 11px summaries and 10px sources. Stories 08–11 move to a 36-story index: three columns of twelve rows, 13px headlines and 10px metadata. All 43 stories remain; map legend 12px in two columns, coverage note 10px. All sizes refer to the 1024 export. R/C/O abbreviate reported/corroborated/official; thumbnail review promises hierarchy, not full brief readability.",
   "output": {
     "width": 1024,
     "height": 1024,

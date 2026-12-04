@@ -40,12 +40,14 @@
     2:'177–65; ratification next.',3:'WMO: record since 1950.',4:'After talks with Xi.',5:'Saudi officials: 4 hurt.',6:'Five-year term finalized.',7:'Charter changes approved.',8:'French vote; Senate next.',9:'40°C forecast in the west.',10:'Nvidia CEO in the Senate.',11:'Ends December: no funds.',12:'Paris intent declaration.',13:'NASA plan: 20:14 UTC.'
   };
   const briefDisplayTitles = {
+    8:'Haiti debt review advances',9:'W. Sydney forecast near 40°C',
+    10:'Huang: chips were smuggled',11:'S. Sudan monitors to halt',
     12:'Denmark backs French deterrence',13:'Clipper flyby scheduled',
     14:'Mahama urges African unity',15:'Sylhet fire kills a student',16:'4 mayors held in extortion probe',17:'González heads home from exile',18:'Jobless claims fall to 181,000',19:'Vicuña copper plan: $8.7bn',20:'M5.3 quake off Mackay coast',
     21:'UN disability day observed',22:'EU backs Russian visa curbs',23:'Brazil enacts security reform',24:'Chess draw: Sindarov leads 5–3',25:'Coetzé: 22.13s meet record',26:'EU accuses Meta over scam ads',27:'Serbia unveils crypto arrests',28:'Syria reports deaths at Saudi drill',29:'Twitch names Gillett next CEO',30:'Hong Kong December heat record',31:'Ressa ends ICC testimony',
     32:'Glasgow NHS restores mask rule',33:'Muhyiddin cleared on sedition',34:'India–US trade talks positive',35:'Sharif plans Friday Iran visit',36:'Gaza storm: 4,902 families hit',37:'Study traces wallaby voyages',38:'Google releases MedGemma 2',39:'UK plans public-sector ransom ban',40:'France: provisional heat record',41:'YouTube TV rises to $89.99',42:'Grid chief Slye resigns',43:'Study: EU weather losses €112bn'
   };
-  const briefPlaces={12:'Denmark',13:'Space',14:'Ghana',15:'B’desh',16:'Mexico',17:'Venezuela',18:'US',19:'Argentina',20:'Australia',21:'UN',22:'EU',23:'Brazil',24:'Chess',25:'S. Africa',26:'EU',27:'Serbia',28:'Syria',29:'US',30:'HK',31:'ICC',32:'Scotland',33:'Malaysia',34:'Trade',35:'Pakistan',36:'Gaza',37:'Indonesia',38:'AI',39:'UK',40:'France',41:'US',42:'UK',43:'EU'};
+  const briefPlaces={8:'Haiti',9:'Australia',10:'US',11:'S. Sudan',12:'Denmark',13:'Space',14:'Ghana',15:'B’desh',16:'Mexico',17:'Venezuela',18:'US',19:'Argentina',20:'Australia',21:'UN',22:'EU',23:'Brazil',24:'Chess',25:'S. Africa',26:'EU',27:'Serbia',28:'Syria',29:'US',30:'HK',31:'ICC',32:'Scotland',33:'Malaysia',34:'Trade',35:'Pakistan',36:'Gaza',37:'Indonesia',38:'AI',39:'UK',40:'France',41:'US',42:'UK',43:'EU'};
   const briefSources={s31:'Reuters/CNA',s37:'Cabinet Office',s38:'AFP/F24'};
   const cardIntros = {
     2:'The proposed lower-house ceiling rises to 850.',
@@ -83,7 +85,7 @@
     if(supportSummaries[s.id])s.supportSummary=supportSummaries[s.id];
     if(s.id===10)s.headline='Huang: chips were smuggled';
     s.source = sourceNames[s.sourceId];
-    if(s.id>=12){s.briefTitle=briefDisplayTitles[s.id]||s.headline;s.briefPlace=briefPlaces[s.id]||s.place;s.briefSource=briefSources[s.sourceId]||s.source;s.statusCode=s.status[0].toUpperCase();}
+    if(s.id>=8){s.briefTitle=briefDisplayTitles[s.id]||s.headline;s.briefPlace=briefPlaces[s.id]||s.place;s.briefSource=briefSources[s.sourceId]||s.source;s.statusCode=s.status[0].toUpperCase();}
     if(s.id>13) s.mapExclusionReason='Compact brief; numbered map locates the illustrated deck.';
   });
   window.EDITION = {
@@ -121,9 +123,9 @@
   </article>`;
   const mainLead=stories[0];
   const leadIllustration=window.drawNewsScene(mainLead.scene).replace('viewBox="0 0 800 460"','viewBox="100 0 700 460"');
-  document.getElementById('lead-stories').innerHTML=`<article class="story lead" data-lead-card="true" data-story-id="1"><div class="scene lead-scene">${leadIllustration}<div class="metric" data-essential>${escape(mainLead.metric)}</div></div><div class="lead-copy"><div class="story-top"><span class="place"><span class="number" data-story-number="1">01</span> UKRAINE · WAR</span>${badge(mainLead)}</div>${text(mainLead,'headline','h2','data-essential')}${text(mainLead,'caption','p','class="caption" data-essential')}${mainLead.leadParagraphs.map((paragraph,index)=>`<p class="lead-context" data-lead-context data-lead-paragraph="${index}" data-copy-key="story:1:leadParagraphs:${index}">${escape(paragraph)}</p>`).join('')}${credit(mainLead)}</div></article>`;
-   document.getElementById('secondary-stories').innerHTML=stories.slice(1,11).map(s=>card(s,false)).join('');
-   document.getElementById('briefs').innerHTML=stories.slice(11).map(s=>`<article class="brief" data-lead-card="brief" data-story-id="${s.id}" title="${escape(`${s.headline}. ${s.detail}`)}"><span class="brief-number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span><div class="brief-copy">${text(s,'briefTitle','span',`class="brief-headline" aria-label="${escape(s.headline)}"`)}<div class="brief-meta">${text(s,'briefPlace','span',`class="brief-place" title="${escape(s.place)}"`)}<span class="brief-source" data-source-id="${s.sourceId}" data-story-id="${s.id}" data-copy-key="story:${s.id}:briefSource" title="${escape(s.source)}">${escape(s.briefSource)}</span>${text(s,'statusCode','span',`class="status ${s.status}" aria-label="${escape(s.status)}" title="${escape(s.status)}"`)}</div></div></article>`).join('');
+  document.getElementById('lead-stories').innerHTML=`<article class="story lead" data-lead-card="true" data-story-id="1"><div class="lead-heading"><div class="story-top"><span class="place"><span class="number" data-story-number="1">01</span> UKRAINE · WAR</span>${badge(mainLead)}</div>${text(mainLead,'headline','h2','data-essential')}</div><div class="scene lead-scene">${leadIllustration}<div class="metric" data-essential>${escape(mainLead.metric)}</div></div><div class="lead-copy">${text(mainLead,'caption','p','class="caption" data-essential')}${mainLead.leadParagraphs.map((paragraph,index)=>`<p class="lead-context" data-lead-context data-lead-paragraph="${index}" data-copy-key="story:1:leadParagraphs:${index}">${escape(paragraph)}</p>`).join('')}${credit(mainLead)}</div></article>`;
+   document.getElementById('secondary-stories').innerHTML=stories.slice(1,7).map(s=>card(s,false)).join('');
+   document.getElementById('briefs').innerHTML=stories.slice(7).map(s=>`<article class="brief" data-lead-card="brief" data-story-id="${s.id}" title="${escape(`${s.headline}. ${s.detail}`)}"><span class="brief-number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span><div class="brief-copy">${text(s,'briefTitle','span',`class="brief-headline" aria-label="${escape(s.headline)}"`)}<div class="brief-meta">${text(s,'briefPlace','span',`class="brief-place" title="${escape(s.place)}"`)}<span class="brief-source" data-source-id="${s.sourceId}" data-story-id="${s.id}" data-copy-key="story:${s.id}:briefSource" title="${escape(s.source)}">${escape(s.briefSource)}</span>${text(s,'statusCode','span',`class="status ${s.status}" aria-label="${escape(s.status)}" title="${escape(s.status)}"`)}</div></div></article>`).join('');
   document.getElementById('timeline-items').innerHTML=window.EDITION.timeline.map(t=>`<span><b>${t.time}</b> ${escape(t.text)}</span>`).join('');
   document.querySelectorAll('[data-story-count]').forEach(el=>{el.textContent=stories.length;el.dataset.storyCount=stories.length;});
   window.renderEditionMap = data => {
@@ -136,7 +138,7 @@
     m.pins=pinStories.map(s=>({...project(s.location.lon,s.location.lat),lon:s.location.lon,lat:s.location.lat,storyId:s.id}));
     const pins=m.pins.map(p=>{const [dx,dy]=offsets[p.storyId],x=p.x+dx,y=p.y+dy;return `<g class="pin"><path d="M${p.x} ${p.y}L${x} ${y}"/><circle data-pin-story-id="${p.storyId}" cx="${p.x}" cy="${p.y}" r="2.8"/><circle cx="${x}" cy="${y}" r="18" class="pin-label-disc"/><text x="${x}" y="${y+10}" text-anchor="middle" data-pin-label="${p.storyId}">${p.storyId}</text></g>`;}).join('');
     const dots=stories.filter(s=>s.id>13&&s.location).map(s=>{const p=project(s.location.lon,s.location.lat);return `<circle class="brief-dot" data-brief-location="${s.id}" cx="${p.x}" cy="${p.y}" r="2"/>`;}).join('');
-    document.getElementById('world-map').innerHTML=`<svg viewBox="0 0 448 196" xmlns="http://www.w3.org/2000/svg" aria-label="Natural Earth map: numbered illustrated stories and small dots for located briefs"><defs><clipPath id="land-clip"><rect x="0" y="0" width="448" height="196"/></clipPath></defs><g class="land" clip-path="url(#land-clip)">${land}</g>${dots}${pins}</svg>`;
+    document.getElementById('world-map').innerHTML=`<svg viewBox="0 0 448 196" xmlns="http://www.w3.org/2000/svg" aria-label="Natural Earth map: numbered stories and small dots for additional located briefs"><defs><clipPath id="land-clip"><rect x="0" y="0" width="448" height="196"/></clipPath></defs><g class="land" clip-path="url(#land-clip)">${land}</g>${dots}${pins}</svg>`;
     document.getElementById('map-legend').innerHTML=pinStories.map(s=>`<span data-legend-story-id="${s.id}"><b>${String(s.id).padStart(2,'0')}</b> ${escape(s.location.name)}</span>`).join('');
     window.EDITION_READY=true;
   };
