@@ -59,10 +59,28 @@
     10:'He cited supply leaks and denied deliberate diversion.',
     11:'Monitoring ends before planned February 2027 polls.'
   };
+  const supportSummaries = {
+    2:'177–65 vote; state ratification is still required.',
+    3:'WMO: strongest since 1950; impacts persist into 2027.',
+    4:'Thursday return coverage follows talks with Xi in China.',
+    5:'Saudi officials say intercepted-missile debris injured four.',
+    6:'Supreme Court finalizes five years over gifts for favours.',
+    7:'Charter changes approved; presidency planned for April 2027.',
+    8:'First-reading vote advances a review; Senate passage remains.',
+    9:'Western Sydney forecast near 40°C; heat and fire warnings.',
+    10:'He cited chip smuggling and denied deliberate diversion.',
+    11:'Funding shortfall; monitoring ends in December, before 2027 polls.'
+  };
+  stories[0].leadParagraphs = [
+    'Ukrinform cites Kyiv authorities’ report at 11:15 local time, or 09:15 UTC.',
+    'Heroiv Dnipra metro beneath the mall was closed, the Kyiv Independent reported.',
+    'The figures cover morning attacks across Kyiv and remain subject to revision.'
+  ];
   stories.forEach(s => {
     if(briefTitles[s.id])s.headline=briefTitles[s.id];
     if(compactCaptions[s.id])s.caption=compactCaptions[s.id];
     if(cardIntros[s.id])s.cardIntro=cardIntros[s.id];
+    if(supportSummaries[s.id])s.supportSummary=supportSummaries[s.id];
     if(s.id===10)s.headline='Huang: chips were smuggled';
     s.source = sourceNames[s.sourceId];
     if(s.id>=12){s.briefTitle=briefDisplayTitles[s.id]||s.headline;s.briefPlace=briefPlaces[s.id]||s.place;s.briefSource=briefSources[s.sourceId]||s.source;s.statusCode=s.status[0].toUpperCase();}
@@ -98,12 +116,12 @@
     ${lead?`<div class="story-top"><span class="place"><span class="number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span> ${escape(s.place)}</span>${badge(s)}</div>`:`<div class="story-top"><span class="place">${escape(String(s.place).toUpperCase())}</span><span class="category">${escape(s.category)}</span></div>`}
     <div class="scene">${window.drawNewsScene(s.scene)}${lead?`<div class="metric" data-essential data-fact-label="${s.metricFact}">${escape(s.metric)}</div>`:`<span class="scene-number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span>`}</div>
     ${text(s,'headline','h2',lead?'data-essential':'')}
-    ${text(s,'caption','p',`class="caption" ${lead?'data-essential':''}`)}
-    ${!lead&&s.cardIntro?text(s,'cardIntro','p','class="card-intro" data-card-context'):''}
+    ${text(s,lead?'caption':'supportSummary','p',`class="caption" ${lead?'data-essential':'data-card-context'}`)}
     ${lead?credit(s):`<div class="credit"><span data-source-id="${s.sourceId}" data-story-id="${s.id}">${escape(s.source)}</span>${badge(s)}</div>`}
   </article>`;
   const mainLead=stories[0];
-  document.getElementById('lead-stories').innerHTML=`<article class="story lead" data-lead-card="true" data-story-id="1"><div class="scene lead-scene">${window.drawNewsScene(mainLead.scene)}<div class="metric" data-essential>${escape(mainLead.metric)}</div></div><div class="lead-copy"><div class="story-top"><span class="place"><span class="number" data-story-number="1">01</span> UKRAINE · WAR</span>${badge(mainLead)}</div>${text(mainLead,'headline','h2','data-essential')}${text(mainLead,'caption','p','class="caption" data-essential')}${text(mainLead,'leadContext','p','class="lead-context" data-lead-context')}${credit(mainLead)}</div></article>`;
+  const leadIllustration=window.drawNewsScene(mainLead.scene).replace('viewBox="0 0 800 460"','viewBox="100 0 700 460"');
+  document.getElementById('lead-stories').innerHTML=`<article class="story lead" data-lead-card="true" data-story-id="1"><div class="scene lead-scene">${leadIllustration}<div class="metric" data-essential>${escape(mainLead.metric)}</div></div><div class="lead-copy"><div class="story-top"><span class="place"><span class="number" data-story-number="1">01</span> UKRAINE · WAR</span>${badge(mainLead)}</div>${text(mainLead,'headline','h2','data-essential')}${text(mainLead,'caption','p','class="caption" data-essential')}${mainLead.leadParagraphs.map((paragraph,index)=>`<p class="lead-context" data-lead-context data-lead-paragraph="${index}" data-copy-key="story:1:leadParagraphs:${index}">${escape(paragraph)}</p>`).join('')}${credit(mainLead)}</div></article>`;
    document.getElementById('secondary-stories').innerHTML=stories.slice(1,11).map(s=>card(s,false)).join('');
    document.getElementById('briefs').innerHTML=stories.slice(11).map(s=>`<article class="brief" data-lead-card="brief" data-story-id="${s.id}" title="${escape(`${s.headline}. ${s.detail}`)}"><span class="brief-number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span><div class="brief-copy">${text(s,'briefTitle','span',`class="brief-headline" aria-label="${escape(s.headline)}"`)}<div class="brief-meta">${text(s,'briefPlace','span',`class="brief-place" title="${escape(s.place)}"`)}<span class="brief-source" data-source-id="${s.sourceId}" data-story-id="${s.id}" data-copy-key="story:${s.id}:briefSource" title="${escape(s.source)}">${escape(s.briefSource)}</span>${text(s,'statusCode','span',`class="status ${s.status}" aria-label="${escape(s.status)}" title="${escape(s.status)}"`)}</div></div></article>`).join('');
   document.getElementById('timeline-items').innerHTML=window.EDITION.timeline.map(t=>`<span><b>${t.time}</b> ${escape(t.text)}</span>`).join('');
