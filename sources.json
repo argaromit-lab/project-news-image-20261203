@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "kind": "news",
+  "title": "The world on Thursday, 3 December 2026",
+  "date": "2026-12-03",
+  "timezone": "UTC",
+  "cutoffUtc": "2026-12-04T03:05:33Z",
+  "window": {
+    "startUtc": "2026-12-03T00:00:00Z",
+    "endUtc": "2026-12-04T00:00:00Z"
+  },
+  "datePolicy": "Events on 3 December in any local timezone qualify. Reports of older events are excluded unless a genuinely new action occurred. Unknown publication times stay null; a dated source is not assigned an invented midnight timestamp.",
+  "expectedStoryCount": 23,
+  "output": {
+    "width": 1024,
+    "height": 1024,
+    "minTextPx": 18
+  },
+  "sources": [
+    {
+      "id": "s01",
+      "name": "Ukrinform",
+      "url": "https://www.ukrinform.net/rubric-ato/4191247-four-killed-26-injured-in-russian-strikes-on-kyiv.html",
+      "publishedUtc": "2026-12-03T09:55:00Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:50:04Z",
+      "independence": "Ukrainian state news agency, quoting Kyiv authorities",
+      "evidence": "At 11:15 local, Kyiv authorities reported four killed and 26 injured in the morning drone attacks. The report is dated 11:55 EET. Counts are explicitly an as-of snapshot, not a final toll. Kyiv Independent reports closure of Heroiv Dnipra metro station directly below the mall.",
+      "corroboratingUrl": "https://kyivindependent.com/russia-strikes-shopping-center-in-kyiv-at-least-4-dead-12-injured",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s02",
+      "name": "Outlook",
+      "url": "https://www.outlookindia.com/national/delimitation-bill-passed-rajya-sabha-177-65-lok-sabha-850-seats-womens-reservation-amit-shah",
+      "publishedUtc": "2026-12-03T10:16:26.074Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:49:55Z",
+      "independence": "Indian reporting; passage independently corroborated by The Hindu and Tribune",
+      "evidence": "Rajya Sabha passes constitutional bill 177 to 65; proposed Lok Sabha maximum 850; at least half of state legislatures must ratify before presidential assent. The expansion has not yet taken effect.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s03",
+      "name": "WMO",
+      "url": "https://wmo.int/secretariat/celeste-saulo/statement-el-nino-forecasts-impacts-and-preparedness",
+      "publishedUtc": "2026-12-03T09:24:03Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:49:55Z",
+      "independence": "Primary: Secretary-General Celeste Saulo's dated press-conference statement",
+      "evidence": "Current El Niño strongest since modern measurements began in 1950; likely peak December or January; effects continue into 2027. Forecast, not a claim that every region has the same impact.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s04",
+      "name": "AnewZ",
+      "url": "https://anewz.tv/world/world-news/27636/china-and-north-korea-strengthen-alliance-amid-tensions/news",
+      "publishedUtc": "2026-12-03T03:53:00Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:50:20Z",
+      "independence": "News report; return journey also reported by AFP via BSS",
+      "evidence": "Kim Jong Un has wrapped up a Beijing visit that began Tuesday. Talks sought closer ties. Heading home is Thursday's development; the summit was earlier. AFP via BSS reports that he boarded his train in Tianjin late Wednesday; the map locates that departure point, not the earlier Beijing summit.",
+      "corroboratingUrl": "https://www.bssnews.net/international/452821",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s05",
+      "name": "AFP",
+      "url": "https://www.france24.com/en/live-news/20261203-attack-hits-heart-of-saudi-capital-for-first-time-in-houthi-war",
+      "publishedUtc": null,
+      "publishedDate": "2026-12-03",
+      "accessedUtc": null,
+      "independence": "AFP reporting hosted by France 24, quoting Saudi civil defence",
+      "evidence": "Saudi authorities say intercepted Houthi missile debris hit a Riyadh office tower; four wounded. Emergency response at 01:59 Saudi time Thursday, which is 22:59 UTC Wednesday. AFP observes tower damage; interception attribution stays with authorities.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s06",
+      "name": "Xinhua",
+      "url": "https://english.news.cn/20261203/a92f8316aa2444e2ad0247796e82cf93/c.html",
+      "publishedUtc": "2026-12-03T15:21:45Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:49:56Z",
+      "independence": "State wire; Korean court decision corroborated by AP in the current-events source index",
+      "evidence": "South Korea Supreme Court finalized five-year sentence for Kim Keon-hee for gifts in exchange for favors. Separately, South Sudan ceasefire monitors announced Thursday they will suspend operations by end December because of funding constraints.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s07",
+      "name": "Reuters",
+      "url": "https://www.cnbcafrica.com/2026/ethiopias-prime-minister-abiy-to-become-president-following-constitutional-changes",
+      "publishedUtc": "2026-12-03T16:45:33Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:49:56Z",
+      "independence": "Reuters syndication on CNBC Africa; constitutional vote also confirmed by ENA",
+      "evidence": "Lawmakers approved constitutional changes Thursday; Abiy is to become president next April. Domestic descriptions differ on whether the system remains parliamentary: use the common factual ground, constitutional reform and a planned presidency.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s08",
+      "name": "Haitian Times",
+      "url": "https://haitiantimes.com/2026/12/03/french-lawmakers-approve-haiti-indemnity-restitution-bill/",
+      "publishedUtc": "2026-12-03T20:28:05Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:49:55Z",
+      "independence": "Original reporting by Juhakenson Blaise, citing the National Assembly",
+      "evidence": "France's National Assembly voted 134 for, zero against, 49 abstentions on first reading. Bill would create a Franco-Haitian committee to examine indemnity and restitution. Senate passage remains; no immediate payment is ordered.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s09",
+      "name": "AAP",
+      "url": "https://aapnews.aap.com.au/news/nation-to-swelter-fire-danger-to-peak-in-coming-days",
+      "publishedUtc": "2026-12-03T04:18:45Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:49:56Z",
+      "independence": "Australian Associated Press; Sarah Scully of Bureau of Meteorology quoted",
+      "evidence": "Extreme heatwave warnings for Sydney, Illawarra, south coast on Thursday. Western Sydney highs forecast around 40°C, not an observed whole-city temperature.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s10",
+      "name": "France 24",
+      "url": "https://www.france24.com/en/technology/20261203-nvidia-ceo-considered-hiring-suspected-chinese-spy-for-government-relations-role",
+      "publishedUtc": null,
+      "publishedDate": "2026-12-03",
+      "accessedUtc": null,
+      "independence": "France 24 with Reuters and AP; updated report at 22:03 site display time",
+      "evidence": "Huang told Senate Banking Committee Thursday: he believes computers containing Nvidia chips are being smuggled; denies intentional diversion by the company. The image attributes the admission to Huang and does not assert a court finding.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s11",
+      "name": "France 24",
+      "url": "https://www.france24.com/en/france/20261203-denmark-to-sign-nuclear-deterrence-scheme-with-france",
+      "publishedUtc": null,
+      "publishedDate": "2026-12-03",
+      "accessedUtc": null,
+      "independence": "France 24 with Reuters",
+      "evidence": "Thursday Paris declaration of intent on nuclear deterrence cooperation. France retains control; Copenhagen says cooperation does not include nuclear weapons stationed in Denmark.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s12",
+      "name": "NASA",
+      "url": "https://www.jpl.nasa.gov/news/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/",
+      "publishedUtc": null,
+      "publishedDate": "2026-11-25",
+      "accessedUtc": null,
+      "independence": "Primary NASA/JPL mission plan",
+      "evidence": "Earth gravity assist scheduled 3 December at 15:14 EST = 20:14 UTC. Source is an advance plan, so completion is not asserted. Caption explicitly says scheduled; no final tracking confirmation obtained.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s13",
+      "name": "GNA",
+      "url": "https://gna.org.gh/2026/12/africa-must-unite-to-shape-global-decisions-mahama-urges/",
+      "publishedUtc": "2026-12-03T17:26:32Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:49:56Z",
+      "independence": "Ghana News Agency, original report by James Amoh Junior",
+      "evidence": "Mahama opened African leaders' dialogue in Accra on 3 December and urged coordinated bargaining on resources, trade and finance.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s14",
+      "name": "Daily Star",
+      "url": "https://www.thedailystar.net/news/accidents-and-fires/news/youth-injured-sylhet-market-fire-dies-4339906",
+      "publishedUtc": null,
+      "publishedDate": "2026-12-04",
+      "accessedUtc": "2026-12-04T02:49:57Z",
+      "independence": "Local correspondent, quoting Sylhet police",
+      "evidence": "Nurul Islam died 23:15 Bangladesh time on Thursday after jumping to escape the Al-Hamra mall blaze. Event UTC = 17:15 on 3 December; report displayed shortly after local midnight on 4 December. Fire cause unconfirmed.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s15",
+      "name": "Reuters",
+      "url": "https://ksevradio.com/mexico-detains-13-public-servants-probes-links-to-organized-crime/",
+      "publishedUtc": null,
+      "publishedDate": "2026-12-03",
+      "accessedUtc": null,
+      "independence": "Reuters syndication; independent AFP report on CBS also reviewed",
+      "evidence": "Thursday announcement: 13 current/former officials including four sitting mayors detained. Suspected extortion, kidnapping and abuse of authority. Arrests are not convictions.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s16",
+      "name": "Reuters",
+      "url": "https://www.straitstimes.com/world/europe/venezuelan-opposition-leader-gonzalez-returning-home-from-spain",
+      "publishedUtc": "2026-12-03T16:00:08Z",
+      "publishedDate": "2026-12-04",
+      "accessedUtc": "2026-12-04T02:49:57Z",
+      "independence": "Reuters syndication, also available via Kiskadee Watch",
+      "evidence": "González at Madrid airport Thursday preparing to return to Venezuela after exile. The image reports the departure, not an unverified landing in Caracas.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s17",
+      "name": "CME",
+      "url": "https://www.cmegroup.com/education/events/econoday/672538",
+      "publishedUtc": "2026-12-03T13:30:00Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": null,
+      "independence": "Dated Econoday economic release on CME; Reuters KFGO corroboration",
+      "evidence": "Initial unemployment claims released 07:30 US Central on Thursday: 181,000 for week ended Nov 28, down 10,000. Holiday week can distort the series; do not claim a new employment count.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s18",
+      "name": "CMJ",
+      "url": "https://www.canadianminingjournal.com/news/bhp-lundin-back-argentina-megaproject-despite-1-6b-cost-increase/",
+      "publishedUtc": "2026-12-03T13:33:00Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:50:01Z",
+      "independence": "Canadian Mining Journal, attributed company investment decisions; BHP market-announcement index corroborates Thursday date",
+      "evidence": "BHP and Lundin approve first-stage Vicuña copper-gold development at US$8.7 billion estimated capital cost. Future production target, not current output.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s19",
+      "name": "ABC",
+      "url": "https://www.abc.net.au/news/2026-12-03/scary-earthquake-5-3-off-mckay-coast/107456856",
+      "publishedUtc": "2026-12-03T02:57:36Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:49:59Z",
+      "independence": "ABC Australia, quoting Geoscience Australia and tsunami warning centre",
+      "evidence": "Magnitude 5.3 offshore Mackay; no tsunami threat. Reports disagree on exact minute, so no event minute is asserted.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s20",
+      "name": "UN",
+      "url": "https://www.un.org/en/observances/day-of-persons-with-disabilities",
+      "publishedUtc": null,
+      "publishedDate": null,
+      "accessedUtc": "2026-12-04T02:50:00Z",
+      "independence": "Primary UN observance page",
+      "evidence": "International Day of Persons with Disabilities falls on 3 December. This is an observance, not newly enacted disability law.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s21",
+      "name": "Politico",
+      "url": "https://www.politico.eu/article/eu-seeks-reduce-russia-shengen-visas-minimum/",
+      "publishedUtc": "2026-12-03T11:54:00Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": null,
+      "independence": "Original Brussels reporting by Hanne Cokelaere; Euronews independently corroborates non-binding status",
+      "evidence": "EU ministers agree greater scrutiny and fewer nonessential Russian visas. Commitments are non-binding and do not amount to an immediate blanket ban.",
+      "accessedDate": "2026-12-04"
+    },
+    {
+      "id": "s22",
+      "name": "EFE",
+      "url": "https://www.infobae.com/america/agencias/2026/12/03/el-congreso-de-brasil-promulga-una-reforma-de-lula-con-medidas-mas-duras-contra-el-crimen/",
+      "publishedUtc": "2026-12-03T16:32:52Z",
+      "publishedDate": "2026-12-03",
+      "accessedUtc": "2026-12-04T02:50:01Z",
+      "independence": "EFE wire on Infobae; Prensa Latina separately reports the formal session",
+      "evidence": "Brazil's Congress promulgates constitutional public-security reform Thursday, expanding federal powers and measures against organized crime.",
+      "accessedDate": "2026-12-04"
+    }
+  ],
+  "excluded": [
+    {
+      "label": "Ukraine's nationwide toll",
+      "date": "2026-12-02",
+      "reason": "Wednesday attacks; must not be presented as today's Kyiv mall toll."
+    },
+    {
+      "label": "November +2.05°C release",
+      "date": "2026-12-02",
+      "reason": "Copernicus preliminary data first reported Wednesday; use Thursday's WMO update instead."
+    },
+    {
+      "label": "Brazil GDP −0.4%",
+      "date": "2026-12-02",
+      "reason": "IBGE release was Wednesday, despite Thursday follow-up coverage."
+    },
+    {
+      "label": "Kenya first commercial oil",
+      "date": "2026-12-02",
+      "reason": "Commissioning and first reports occurred Wednesday."
+    },
+    {
+      "label": "Mauritania boat capsize",
+      "date": "2026-12-01",
+      "reason": "Older disaster and already reported toll; no verified new Thursday figure selected."
+    },
+    {
+      "label": "Horn of Africa famine appeal",
+      "date": "2026-12-02",
+      "reason": "UN primary account dates the appeal Wednesday, despite conflicting Thursday syndication labels."
+    }
+  ],
+  "assetProvenance": {
+    "illustrations": "All editorial scenes are original authored SVG. They are interpretive drawings, not documentary photographs.",
+    "map": {
+      "name": "Natural Earth 1:110m land",
+      "url": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson",
+      "license": "Public domain",
+      "projection": "Equirectangular"
+    },
+    "fonts": "Playfair Display, Inter and Oswald local font binaries from the shared font collection, distributed under SIL Open Font License 1.1."
+  },
+  "reviewedUtc": "2026-12-04T03:05:33Z"
+}

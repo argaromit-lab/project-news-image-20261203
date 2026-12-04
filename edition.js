@@ -1,0 +1,89 @@
+/* Single authored record for every visible story; source evidence lives in sources.json. */
+(() => {
+  const sourceNames = {
+    s01:'Ukrinform / KI',s02:'Outlook',s03:'WMO',s04:'AnewZ',s05:'AFP',s06:'Xinhua',
+    s07:'Reuters',s08:'Haitian Times',s09:'AAP',s10:'France 24',s11:'France 24',
+    s12:'NASA',s13:'GNA',s14:'Daily Star',s15:'Reuters',s16:'Reuters',s17:'CME',
+    s18:'CMJ',s19:'ABC',s20:'UN',s21:'Politico',s22:'EFE'
+  };
+  const stories = [
+    {id:1,place:'UKRAINE',category:'War',headline:'Russian strike hits Kyiv mall',caption:'4 killed, 26 hurt at 09:15 UTC. Metro station shut.',detail:'Reported by Kyiv authorities; morning toll, subject to revision. Kyiv Independent reports closure of Heroiv Dnipra station beneath the mall.',sourceId:'s01',status:'reported',scene:'mall',metric:'4 killed',metricFact:'kyiv-dead',date:'3 Dec',location:{name:'Kyiv',lon:30.52,lat:50.45},eventUtc:null,publishedUtc:'2026-12-03T09:55:00Z'},
+    {id:2,place:'INDIA',category:'Representation',headline:'India backs 850-seat house',caption:'177–65 vote. States must ratify; electoral map would change.',detail:'Upper house passes the constitutional bill; proposed expansion and new constituency boundaries are not yet in force.',sourceId:'s02',status:'confirmed',scene:'parliament',metric:'850 seats',metricFact:'india-seats',date:'3 Dec',location:{name:'Delhi',lon:77.21,lat:28.61},eventUtc:'2026-12-03T09:16:00Z',publishedUtc:'2026-12-03T10:16:26.074Z'},
+    {id:3,place:'GLOBAL',category:'Climate',headline:'El Niño risks spill into 2027',caption:'WMO: strongest since 1950. Heat and rainfall shifts expected.',detail:'Thursday update projects heat and rainfall impacts after a December or January peak.',sourceId:'s03',status:'official',scene:'elnino',metric:'Into 2027',metricFact:'elnino-year',date:'3 Dec',location:null,mapExclusionReason:'Global Pacific climate phenomenon, not one city.',eventUtc:null,publishedUtc:'2026-12-03T09:24:03Z'},
+    {id:4,place:'CHINA',category:'Diplomacy',headline:"N. Korea's Kim heads home",caption:'China visit ends',detail:'North Korean leader: Thursday departure coverage follows earlier talks with Xi. AFP reports return train boarded in Tianjin.',sourceId:'s04',status:'reported',scene:'train',date:'3 Dec',location:{name:'Tianjin',lon:117.20,lat:39.13},eventUtc:null,publishedUtc:'2026-12-03T03:53:00Z'},
+    {id:5,place:'SAUDI ARABIA',category:'Security',headline:'Riyadh tower hit',caption:'Debris hurts 4',detail:'Saudi authorities say debris followed interception of a Houthi missile.',sourceId:'s05',status:'reported',scene:'tower',date:'3 Dec',location:{name:'Riyadh',lon:46.68,lat:24.71},eventUtc:'2026-12-02T22:59:00Z',eventLocal:{date:'2026-12-03',time:'01:59',timezone:'Asia/Riyadh'},publishedUtc:null},
+    {id:6,place:'SOUTH KOREA',category:'Justice',headline:'Kim Keon Hee term upheld',caption:'5 years',detail:'Supreme Court finalizes five-year sentence for taking gifts for favors.',sourceId:'s06',status:'reported',scene:'court',date:'3 Dec',location:{name:'Seoul',lon:126.98,lat:37.57},eventUtc:null,publishedUtc:'2026-12-03T15:21:45Z'},
+    {id:7,place:'ETHIOPIA',category:'Governance',headline:'Abiy set for presidency',caption:'Ethiopia reform',detail:'Constitutional changes pave the way for Abiy to become president next April.',sourceId:'s07',status:'confirmed',scene:'charter',date:'3 Dec',location:{name:'Addis',lon:38.76,lat:9.03},eventUtc:null,publishedUtc:'2026-12-03T16:45:33Z'},
+    {id:8,place:'FRANCE / HAITI',category:'Restitution',headline:'Haiti debt review advances',caption:'Senate next',detail:'French Assembly first-reading vote advances a review committee; no immediate payment.',sourceId:'s08',status:'reported',scene:'haiti',date:'3 Dec',location:{name:'Paris',lon:2.35,lat:48.86},eventUtc:null,publishedUtc:'2026-12-03T20:28:05Z'},
+    {id:9,place:'AUSTRALIA',category:'Weather',headline:'Sydney heatwave warning',caption:'40°C forecast',detail:'Western Sydney forecast; heat and fire danger warnings remain active.',sourceId:'s09',status:'reported',scene:'heat',date:'3 Dec',location:{name:'Sydney',lon:151.21,lat:-33.87},eventUtc:null,publishedUtc:'2026-12-03T04:18:45Z'},
+    {id:10,place:'U.S.',category:'Technology',headline:"Nvidia's Huang admits smuggling",caption:'Senate hearing',detail:'Huang says computers with Nvidia chips are smuggled; denies intentional diversion.',sourceId:'s10',status:'reported',scene:'hearing',date:'3 Dec',location:{name:'D.C.',lon:-77.04,lat:38.91},eventUtc:null,publishedUtc:null},
+    {id:11,place:'SOUTH SUDAN',category:'Peacekeeping',headline:'S. Sudan monitors to halt',caption:'End-December',detail:'Thursday announcement: monitoring stops by the end of December because funding dried up, not immediately.',sourceId:'s06',status:'reported',scene:'monitors',date:'3 Dec',location:{name:'Juba',lon:31.58,lat:4.85},eventUtc:null,publishedUtc:'2026-12-03T15:21:45Z'},
+    {id:12,place:'DENMARK',category:'Defence',headline:'Denmark joins French deterrent',caption:'Paris pact',detail:'Declaration of intent signed in Paris; no assertion that nuclear weapons will be based in Denmark.',sourceId:'s11',status:'reported',scene:'deterrent',date:'3 Dec',location:{name:'Paris',lon:2.35,lat:48.86},mapExclusionReason:'Shares Paris with anchor 08; printed map note links 12 to 08.',eventUtc:null,publishedUtc:null},
+    {id:13,place:'SPACE',category:'Exploration',headline:'Clipper Earth flyby due',caption:'20:14 UTC plan',detail:'NASA advance schedule for Thursday; completion has not been independently verified.',sourceId:'s12',status:'official',scene:'clipper',date:'Scheduled',location:null,mapExclusionReason:'Spacecraft trajectory: illustration shows Earth; no terrestrial pin.',eventUtc:null,scheduledUtc:'2026-12-03T20:14:00Z',publishedUtc:null},
+    {id:14,place:'Ghana',category:'Development',headline:'Mahama urges African unity',caption:'',detail:'Leaders dialogue opens in Accra; coordinated economic bargaining urged.',sourceId:'s13',status:'reported',date:'3 Dec',location:{name:'Accra',lon:-0.19,lat:5.56},eventUtc:null,publishedUtc:'2026-12-03T17:26:32Z'},
+    {id:15,place:'Bangladesh',category:'Disaster',headline:'Sylhet mall fire kills a student',caption:'',detail:'Death at 23:15 Bangladesh time on Thursday, despite Friday publication date.',sourceId:'s14',status:'reported',date:'3 Dec event',location:{name:'Sylhet',lon:91.87,lat:24.89},eventUtc:'2026-12-03T17:15:00Z',publishedUtc:null},
+    {id:16,place:'Mexico',category:'Crime',headline:'4 mayors held; extortion probe',caption:'',detail:'Arrests announced Thursday. Allegations remain under investigation.',sourceId:'s15',status:'reported',date:'3 Dec',location:{name:'Toluca',lon:-99.66,lat:19.28},eventUtc:null,publishedUtc:null},
+    {id:17,place:'Venezuela',category:'Opposition',headline:'González leaves exile in Spain',caption:'',detail:'Return journey reported from Madrid, not a claim of arrival in Caracas.',sourceId:'s16',status:'reported',date:'3 Dec',location:{name:'Madrid',lon:-3.70,lat:40.42},eventUtc:null,publishedUtc:'2026-12-03T16:00:08Z'},
+    {id:18,place:'U.S.',category:'Economy',headline:'New jobless claims fall to 181k',caption:'',detail:'Thursday release, week ended November 28; Thanksgiving volatility cautions interpretation.',sourceId:'s17',status:'reported',date:'3 Dec',location:{name:'Washington',lon:-77.04,lat:38.91},eventUtc:'2026-12-03T13:30:00Z',publishedUtc:'2026-12-03T13:30:00Z'},
+    {id:19,place:'Argentina',category:'Mining',headline:'$8.7bn copper project approved',caption:'',detail:'BHP and Lundin first-stage Vicuña decision; mine not yet producing.',sourceId:'s18',status:'reported',date:'3 Dec',location:{name:'Vicuña',lon:-69.70,lat:-28.48},eventUtc:null,publishedUtc:'2026-12-03T13:33:00Z'},
+    {id:20,place:'Queensland',category:'Earthquake',headline:'M5.3 offshore; no tsunami threat',caption:'',detail:'Mackay-area earthquake; exact minute differs between reports and is omitted.',sourceId:'s19',status:'reported',date:'3 Dec',location:{name:'Mackay',lon:149.36,lat:-20.50},eventUtc:null,publishedUtc:'2026-12-03T02:57:36Z'},
+    {id:21,place:'UN',category:'Disability rights',headline:'Disability inclusion day observed',caption:'',detail:'Annual International Day of Persons with Disabilities on 3 December.',sourceId:'s20',status:'official',date:'3 Dec',location:null,eventUtc:null},
+    {id:22,place:'EU',category:'Migration',headline:'Ministers back Russian visa curbs',caption:'',detail:'Non-binding commitments, not an immediate blanket visa ban.',sourceId:'s21',status:'reported',date:'3 Dec',location:{name:'Brussels',lon:4.35,lat:50.85},eventUtc:null,publishedUtc:'2026-12-03T11:54:00Z'},
+    {id:23,place:'Brazil',category:'Public security',headline:'Congress enacts security reform',caption:'',detail:'Constitutional reform expands federal public-security coordination.',sourceId:'s22',status:'confirmed',date:'3 Dec',location:{name:'Brasília',lon:-47.88,lat:-15.79},eventUtc:null,publishedUtc:'2026-12-03T16:32:52Z'}
+  ];
+  stories.forEach(s => {
+    s.source = sourceNames[s.sourceId];
+    if(s.id>13) s.mapExclusionReason='Compact brief; numbered map locates the illustrated deck.';
+  });
+  window.EDITION = {
+    date:'2026-12-03', timezone:'UTC', title:'The world on Thursday, 3 December 2026',
+    expectedStoryCount:23, stories,
+    facts: [
+      {id:'kyiv-dead',value:4,unit:'people',display:'4',storyId:1,asOfUtc:'2026-12-03T09:15:00Z'},
+      {id:'kyiv-injured',value:26,unit:'people',display:'26',storyId:1,asOfUtc:'2026-12-03T09:15:00Z'},
+      {id:'india-seats',value:850,unit:'seats',display:'850',storyId:2},
+      {id:'india-yes',value:177,unit:'votes',display:'177',storyId:2},
+      {id:'india-no',value:65,unit:'votes',display:'65',storyId:2},
+      {id:'elnino-year',value:2027,unit:'year',display:'2027',storyId:3},
+      {id:'elnino-record',value:1950,unit:'year',display:'1950',storyId:3},
+      {id:'riyadh-injured',value:4,unit:'people',display:'4',storyId:5},
+      {id:'korea-term',value:5,unit:'years',display:'5',storyId:6},
+      {id:'sydney-forecast',value:40,unit:'celsius forecast',display:'40',storyId:9},
+      {id:'mexico-mayors',value:4,unit:'people detained',display:'4',storyId:16},
+      {id:'claims',value:181000,unit:'weekly initial claims',display:'181,000',storyId:18},
+      {id:'copper',value:8.7,unit:'USD billion estimated investment',display:'8.7',storyId:19},
+      {id:'quake',value:5.3,unit:'magnitude',display:'5.3',storyId:20}
+    ],
+    map:{projection:'equirectangular',bounds:{west:-180,east:180,north:85,south:-60},viewport:{x:8,y:8,width:432,height:174},source:'Natural Earth 1:110m land; public domain'},
+    timeline:[{time:'02:57',text:'Mackay quake report',storyId:20},{time:'09:16',text:'India upper-house vote',storyId:2},{time:'13:30',text:'U.S. claims release',storyId:18},{time:'20:14',text:'Clipper scheduled',storyId:13}]
+  };
+  const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const text = (s,field,tag='span',extra='') => `<${tag} data-copy-key="story:${s.id}:${field}" ${extra}>${escape(s[field])}</${tag}>`;
+  const badge = s => text(s,'status','span',`class="status ${s.status}"`);
+  const credit = s => `<div class="credit"><span data-source-id="${s.sourceId}" data-story-id="${s.id}">${escape(s.source)}</span><span class="credit-date">${escape(s.date)}</span></div>`;
+  const card = (s,lead) => `<article class="story ${lead?'lead':'medium'}" ${lead?'data-lead-card="true"':'data-card="medium"'} data-story-id="${s.id}">
+    ${lead?`<div class="story-top"><span class="place"><span class="number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span> ${escape(s.place)}</span>${badge(s)}</div>`:''}
+    <div class="scene">${window.drawNewsScene(s.scene)}${lead?`<div class="metric" data-essential data-fact-label="${s.metricFact}">${escape(s.metric)}</div>`:`<span class="scene-number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span>`}</div>
+    ${text(s,'headline','h2','data-essential')}
+    ${text(s,'caption','p','class="caption" data-essential')}
+    ${lead?credit(s):`<div class="credit"><span data-source-id="${s.sourceId}" data-story-id="${s.id}">${escape(s.source)}</span>${badge(s)}</div>`}
+  </article>`;
+  document.getElementById('lead-stories').innerHTML=stories.slice(0,3).map(s=>card(s,true)).join('');
+  document.getElementById('secondary-stories').innerHTML=stories.slice(3,13).map(s=>card(s,false)).join('');
+  document.getElementById('briefs').innerHTML=stories.slice(13).map(s=>`<article class="brief" data-lead-card="brief" data-story-id="${s.id}" title="${escape(s.detail)}"><span class="brief-number" data-story-number="${s.id}">${s.id}</span><span class="brief-place">${escape(s.place)}:</span> ${text(s,'headline','span','data-essential')} <span class="brief-source" data-source-id="${s.sourceId}" data-story-id="${s.id}">· ${escape(s.source)}</span></article>`).join('');
+  document.getElementById('timeline-items').innerHTML=window.EDITION.timeline.map(t=>`<span><b>${t.time}</b> ${escape(t.text)}</span>`).join('');
+  document.querySelectorAll('[data-story-count]').forEach(el=>{el.textContent=stories.length;el.dataset.storyCount=stories.length;});
+  window.renderEditionMap = data => {
+    const m=window.EDITION.map, {bounds:b,viewport:v}=m;
+    const project=(lon,lat)=>({x:v.x+(lon-b.west)/(b.east-b.west)*v.width,y:v.y+(b.north-lat)/(b.north-b.south)*v.height});
+    const shapes=data.features.flatMap(f=>f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[f.geometry.coordinates]);
+    const land=shapes.map(poly=>poly.map(ring=>ring.map(([lon,lat],i)=>{const p=project(lon,lat);return `${i?'L':'M'}${p.x.toFixed(2)},${p.y.toFixed(2)}`;}).join('')+'Z').join('')).map(d=>`<path d="${d}"/>`).join('');
+    const pinStories=stories.slice(0,13).filter(s=>s.location&&!s.mapExclusionReason);
+    const offsets={1:[22,-16],2:[15,24],4:[-30,-25],5:[-9,20],6:[28,2],7:[35,30],8:[-32,0],9:[8,16],10:[-1,20],11:[-23,35],12:[-3,-7]};
+    m.pins=pinStories.map(s=>({...project(s.location.lon,s.location.lat),lon:s.location.lon,lat:s.location.lat,storyId:s.id}));
+    const pins=m.pins.map(p=>{const [dx,dy]=offsets[p.storyId],x=p.x+dx,y=p.y+dy;return `<g class="pin"><path d="M${p.x} ${p.y}L${x} ${y}"/><circle data-pin-story-id="${p.storyId}" cx="${p.x}" cy="${p.y}" r="2.8"/><circle cx="${x}" cy="${y}" r="20" class="pin-label-disc"/><text x="${x}" y="${y+12}" text-anchor="middle" data-pin-label="${p.storyId}">${p.storyId}</text></g>`;}).join('');
+    document.getElementById('world-map').innerHTML=`<svg viewBox="0 0 448 196" xmlns="http://www.w3.org/2000/svg" aria-label="Natural Earth world map with ten city anchors, including shared Paris stories"><defs><clipPath id="land-clip"><rect x="0" y="0" width="448" height="196"/></clipPath></defs><g class="land" clip-path="url(#land-clip)">${land}</g>${pins}</svg>`;
+    document.getElementById('map-legend').innerHTML=pinStories.map(s=>`<span data-legend-story-id="${s.id}"><b>${String(s.id).padStart(2,'0')}</b> ${escape(s.location.name)}</span>`).join('');
+    window.EDITION_READY=true;
+  };
+})();
