@@ -16,11 +16,11 @@ The standard-library-only entrypoint writes the committed image to `/output/entr
 
 `index.html`, `edition.js`, `additional-news.js`, and `illustrations.js` are the authored composition. Fonts and geographic data are local. `sources.json` and the additional edition records preserve evidence, dates and uncertainty. Rendering is a development step; the competition runtime installs no packages.
 
-The illustrations use original perspective drawing, shaded glass and stone, proportionate figures, and a shared daylight palette. The ten supporting panels combine a short factual caption with source-grounded context. The index keeps place, publisher and evidence status on one line per story; R, C and O mean reported, corroborated and official. These are interpretive editorial illustrations, not documentary photographs.
+The illustrations use original perspective drawing, shaded glass and stone, proportionate figures, and a shared daylight palette with stronger blue, red and gold accents. Body and source copy use near-black ink with genuine Inter medium weights. The full-colour RGB PNG preserves resized text-edge tones without palette quantization. The ten supporting panels combine a short factual caption with source-grounded context. The index keeps place, publisher and evidence status on one line per story; R, C and O mean reported, corroborated and official. These are interpretive editorial illustrations, not documentary photographs.
 
 The compact 1024-square edition uses 18px for primary lead copy, 18px for supporting headlines, 11px for supporting context, 12px for brief headlines and 9px for brief metadata. The 300px preview preserves the main visual hierarchy; it is not intended for reading all 43 stories in full.
 
-The Kyiv figures are explicitly a morning report, not a final daily toll. Clipper is labeled as NASA's scheduled flyby because this entry does not assert an unverified completion. Reports first published on earlier dates are excluded from the day's selection.
+The Kyiv figures are explicitly a morning report, not a final daily toll. The lead also describes the closure of Heroiv Dnipra metro below the mall, supported by the retained Kyiv Independent source. Clipper is labeled as NASA's scheduled flyby because this entry does not assert an unverified completion. Reports first published on earlier dates are excluded from the day's selection.
 
 ---
 

@@ -1,7 +1,7 @@
 /* Authored editorial illustrations: perspective, natural materials and daylight.
  * These are interpretive drawings, never documentary reconstructions. */
 (() => {
-  const ink='#183746';
+  const ink='#102e40';
   const rect=(x,y,w,h,fill,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
   const path=(d,fill,extra='')=>`<path d="${d}" fill="${fill}" ${extra}/>`;
   const line=(x1,y1,x2,y2,stroke=ink,width=2,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
@@ -9,7 +9,7 @@
   const ellipse=(x,y,rx,ry,fill,extra='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" ${extra}/>`;
   const gradient=(id,stops,extra='')=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1" ${extra}>${stops.map(([offset,color])=>`<stop offset="${offset}" stop-color="${color}"/>`).join('')}</linearGradient>`;
   function materials(id){
-    return `<defs>${gradient(id+'-sky',[[0,'#c4e4f4'],[1,'#f4f8ef']])}${gradient(id+'-stone',[[0,'#f3dfb5'],[.45,'#d9ba84'],[1,'#b68e5d']])}${gradient(id+'-glass',[[0,'#8ac5d9'],[.5,'#4c8ca6'],[1,'#1e5472']])}${gradient(id+'-white',[[0,'#fffef2'],[1,'#c7d2cd']])}${gradient(id+'-road',[[0,'#a6b9b8'],[1,'#536f79']])}${gradient(id+'-metal',[[0,'#f4f5ed'],[.4,'#c1d0d3'],[1,'#768e9c']])}${gradient(id+'-gold',[[0,'#ffe6a0'],[.5,'#dcac50'],[1,'#a76e28']])}${gradient(id+'-sea',[[0,'#68bbd4'],[1,'#1d577a']])}${gradient(id+'-smoke',[[0,'#456171'],[1,'#92a9b1']])}</defs>`;
+    return `<defs>${gradient(id+'-sky',[[0,'#aedcfa'],[1,'#f4f9ef']])}${gradient(id+'-stone',[[0,'#ffe3a8'],[.45,'#dca34e'],[1,'#a96f32']])}${gradient(id+'-glass',[[0,'#75c8eb'],[.5,'#287da9'],[1,'#12456e']])}${gradient(id+'-white',[[0,'#fffef5'],[1,'#becdce']])}${gradient(id+'-road',[[0,'#9eafb1'],[1,'#3d596a']])}${gradient(id+'-metal',[[0,'#f7f9f3'],[.4,'#b4cad5'],[1,'#5f7e95']])}${gradient(id+'-gold',[[0,'#ffe68a'],[.5,'#e9a92c'],[1,'#aa6118']])}${gradient(id+'-sea',[[0,'#40b8e5'],[1,'#124976']])}${gradient(id+'-smoke',[[0,'#314c63'],[1,'#8ca5b4']])}</defs>`;
   }
   const sky=(m,color=null)=>rect(0,0,600,260,color||m('sky'));
   const glassWindows=(x,y,cols,rows,dx,dy,m)=>Array.from({length:cols*rows},(_,i)=>{
@@ -41,11 +41,11 @@
     const smoke=path('M516 244C480 216 452 204 462 180C420 157 441 124 474 121C444 93 466 63 506 65C517 34 555 30 582 46C607 19 650 32 665 56C698 40 727 57 733 83C752 77 780 89 800 105V193C767 181 744 172 725 164C703 175 676 164 657 145C630 155 600 142 586 129C558 136 541 148 546 167C563 186 553 207 535 229Z',m('smoke'))
       +path('M502 215C493 184 521 176 506 153C482 133 506 108 533 120C548 95 579 105 586 121C614 113 640 126 656 145C614 160 586 160 566 186C549 205 553 229 535 247Z','#49606b','opacity=".7"')
       +path('M581 52C615 45 635 70 654 80C681 74 700 97 717 108C752 109 771 128 800 140V163C764 156 742 140 716 140C685 147 666 127 644 113C618 117 590 103 571 90Z','#b8c8cb','opacity=".55"');
-    const fire=path('M478 249C466 231 474 223 487 204C485 224 500 220 507 238C509 215 528 203 530 179C552 202 544 219 559 236C562 217 575 211 583 211C575 232 594 247 572 267L504 273Z','#e66b2c')
+    const fire=path('M478 249C466 231 474 223 487 204C485 224 500 220 507 238C509 215 528 203 530 179C552 202 544 219 559 236C562 217 575 211 583 211C575 232 594 247 572 267L504 273Z','#ef541d')
       +path('M495 258C493 243 511 239 513 225C523 239 526 246 526 250C539 235 539 229 541 215C559 229 549 245 560 250C568 241 572 237 576 235C577 251 569 264 555 270L515 274Z','#ffc64e')
       +path('M521 263Q530 250 536 243Q538 256 548 259L553 270H521Z','#fff1a0');
     const truck=ellipse(603,393,123,15,'#355663','opacity=".27"')
-      +path('M503 327H637L668 351V389H501Z','#a92f2d')
+      +path('M503 327H637L668 351V389H501Z','#bf2228')
       +path('M503 327H637L648 337H505Z','#ef7250')
       +path('M638 338L663 353V370H638Z','#d4e7e9')
       +rect(514,346,101,29,'#dce3db')+line(516,353,614,353,'#879fa4',2)+line(516,362,614,362,'#879fa4',2)
