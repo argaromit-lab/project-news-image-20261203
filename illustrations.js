@@ -67,6 +67,64 @@
       +path('M560 424L646 414L695 422L603 434Z','#d8e4d8','opacity=".34"');
   }
 
+  function mallPortrait(m,id){
+    const paint=(name,stops)=>gradient(id+'-'+name,stops);
+    const buildings=[
+      [0,250,92,290,'#617981'],[76,200,82,340,'#829292'],
+      [580,226,105,305,'#647d84'],[655,270,85,255,'#83918d']
+    ].map(([x,y,w,h,fill])=>rect(x,y,w,h,fill)+rect(x+9,y+17,w-18,5,'#c1bda7')+rect(x+11,y+39,w-22,4,'#526c73')).join('');
+    const panes=Array.from({length:8},(_,i)=>
+      rect(58+i*79,434,67,94,m('glass'))+
+      rect(64+i*79,442,7,77,'#82aab1')+
+      line(62+i*79,448,116+i*79,448,'#cad4c7',2)+
+      line(62+i*79,482,116+i*79,482,'#355565',2)
+    ).join('');
+    const smoke=path('M373 401C326 387 316 343 350 316C302 278 324 220 379 211C348 162 386 116 436 128C438 65 505 38 552 75C590 18 667 49 663 111C726 115 746 181 705 219C734 269 697 319 647 322C631 378 565 397 516 369C473 406 412 420 373 401Z',m('smoke'))+
+      path('M400 366C366 339 379 302 420 284C386 253 404 223 450 220C425 180 456 151 495 168C515 124 561 133 575 169C615 135 661 163 650 202C690 214 685 258 652 276C664 311 627 337 592 326C559 364 516 356 492 337C462 367 427 382 400 366Z','#526572','opacity=".88"')+
+      path('M480 195C510 153 553 161 574 193C604 171 642 184 649 214C677 221 681 249 657 266C617 264 598 278 575 301C549 279 529 280 512 299C480 278 463 249 480 195Z','#263947','opacity=".76"');
+    const facade=path('M20 347L190 309L713 340L713 541L20 541Z','#697b7a')+
+      path('M20 347L190 309L713 340L695 368L20 376Z','#ac8857')+
+      path('M32 379L700 370L700 418L32 423Z','#364b53')+
+      path('M32 424L700 419L700 535L32 541Z',m('wall'))+
+      panes+
+      path('M324 424L409 423L409 539L324 540Z','#c2ad82')+
+      path('M337 439L396 438L396 539L337 539Z','#193e51')+
+      line(365,442,365,535,'#91aeb0',3)+
+      path('M465 364L501 338L531 360L558 342L594 375L582 423L517 427L479 405Z','#293640')+
+      path('M489 379L520 355L535 378L556 359L575 383L554 405L513 406Z','#47555b')+
+      rect(32,526,668,13,'#485753');
+    const fire=path('M406 426C380 397 407 375 423 340C437 365 438 375 450 390C454 355 479 333 480 287C519 329 503 361 527 387C546 369 554 356 568 351C558 386 585 402 559 430L487 452Z','#c93c22')+
+      path('M430 427C419 402 446 385 450 362C467 381 468 393 479 402C484 379 500 370 504 344C525 373 516 398 537 411C546 399 551 390 559 385C554 405 559 418 544 433L477 445Z','#f29b27')+
+      path('M466 435C461 419 482 411 486 392C498 408 501 416 513 423L518 438Z','#ffd36d')+
+      [396,425,547,582,462,570].map((x,i)=>circle(x,306+(i%3)*30,4+(i%2)*2,i%2?'#f2a532':'#b83924','opacity=".85"')).join('');
+    const street=rect(0,541,740,259,m('road'))+
+      path('M0 580Q210 562 389 576T740 568','none','stroke="#c3b592" stroke-width="7"')+
+      path('M0 740L220 692L740 734','none','stroke="#253845" stroke-width="4" opacity=".5"')+
+      path('M35 760L186 748M104 788L244 766M514 766L668 747','none','stroke="#e4d2a8" stroke-width="5" opacity=".7"');
+    const engine=ellipse(531,742,170,18,'#172d39','opacity=".36"')+
+      path('M352 640L568 640L604 661L621 704L621 735L350 735Z','#a92126')+
+      path('M356 646L560 646L580 654L358 654Z','#d94a36')+
+      rect(362,663,205,52,'#e8dfc8')+
+      rect(362,663,205,8,'#a61d25')+
+      rect(362,710,205,7,'#d39a3e')+
+      [673,686,699,712,725,738,751,764,777].map(x=>line(x,671,x,707,'#809299',2)).join('')+
+      path('M570 660L606 667L620 691L620 712L570 712Z','#b02a2b')+
+      path('M578 668L602 672L613 690L578 690Z','#aec6c6')+
+      rect(599,687,15,5,'#f0d28c')+
+      rect(570,718,50,10,'#efbd48')+
+      [402,574].map(x=>circle(x,737,25,'#132c3a')+circle(x,737,13,'#bac3b9')+circle(x,737,6,'#53666b')).join('')+
+      line(390,635,555,635,'#d0dad1',5)+line(400,627,548,627,'#485b60',4);
+    return `<defs>${paint('sky',[[0,'#597583'],[.48,'#93a9aa'],[1,'#c7b88f']])}${paint('wall',[[0,'#d0bd94'],[1,'#8e927e']])}${paint('glass',[[0,'#527b89'],[.52,'#254c61'],[1,'#142e43']])}${paint('road',[[0,'#657376'],[1,'#35454c']])}${paint('smoke',[[0,'#192a37'],[.56,'#354957'],[1,'#65737a']])}</defs>`+
+      rect(0,0,740,800,m('sky'))+
+      circle(625,122,63,'#e0ad54','opacity=".34"')+
+      buildings+smoke+facade+
+      path('M426 422L451 405L474 420L493 407L515 426L500 451L449 451Z','#566059')+
+      fire+street+
+      person(224,646,1.02,'#a86824','reach')+
+      person(294,641,.92,'#bb891e','stand')+
+      path('M192 653L216 649M307 650L336 641','none','stroke="#263c46" stroke-width="5"');
+  }
+
   function parliament(m){
     const colonnade=Array.from({length:25},(_,i)=>{
       const x=95+i*16.5,edge=Math.abs(i-12)/12,y=127+edge*13;
@@ -296,4 +354,5 @@
     const [name,draw,width=600,height=260]=scenes[key],id=`news-${key}`,m=name=>`url(#${id}-${name})`;
     return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name}"><title>${name}</title>${materials(id)}${draw(m,id)}</svg>`;
   };
+  window.drawNewsPortraitScene=()=>`<svg data-artwork="kyiv-portrait" viewBox="22 0 716 800" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vertical illustration of a burning Kyiv shopping mall, emergency responders and a fire engine"><title>Kyiv mall fire and emergency response</title>${mallPortrait(name=>`url(#news-kyiv-portrait-${name})`,'news-kyiv-portrait')}</svg>`;
 })();
