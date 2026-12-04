@@ -10,7 +10,9 @@
     "endUtc": "2026-12-04T00:00:00Z"
   },
   "datePolicy": "Events on 3 December in any local timezone qualify. Reports of older events are excluded unless a genuinely new action occurred. Unknown publication times stay null; a dated source is not assigned an invented midnight timestamp.",
-  "expectedStoryCount": 23,
+  "expectedStoryCount": 43,
+  "additionalEvidence": "additional-news.js contains the twenty added story records and nineteen additional named sources. Runtime rendering binds these to the same edition.",
+  "typographyPolicy": "User-requested 43-story composition: lead >=18px, support headlines >=13px, brief headlines >=12px, metadata >=9px at final 1024 export. Thumbnail review promises hierarchy, not full brief readability.",
   "output": {
     "width": 1024,
     "height": 1024,

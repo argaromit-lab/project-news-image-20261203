@@ -4,7 +4,8 @@
     s01:'Ukrinform / KI',s02:'Outlook',s03:'WMO',s04:'AnewZ',s05:'AFP',s06:'Xinhua',
     s07:'Reuters',s08:'Haitian Times',s09:'AAP',s10:'France 24',s11:'France 24',
     s12:'NASA',s13:'GNA',s14:'Daily Star',s15:'Reuters',s16:'Reuters',s17:'CME',
-    s18:'CMJ',s19:'ABC',s20:'UN',s21:'Politico',s22:'EFE'
+    s18:'CMJ',s19:'ABC',s20:'UN',s21:'Politico',s22:'EFE',
+    ...Object.fromEntries(window.ADDITIONAL_EDITION.sources.map(s=>[s.id,s.name]))
   };
   const stories = [
     {id:1,place:'UKRAINE',category:'War',headline:'Russian strike hits Kyiv mall',caption:'4 killed, 26 hurt at 09:15 UTC. Metro station shut.',detail:'Reported by Kyiv authorities; morning toll, subject to revision. Kyiv Independent reports closure of Heroiv Dnipra station beneath the mall.',sourceId:'s01',status:'reported',scene:'mall',metric:'4 killed',metricFact:'kyiv-dead',date:'3 Dec',location:{name:'Kyiv',lon:30.52,lat:50.45},eventUtc:null,publishedUtc:'2026-12-03T09:55:00Z'},
@@ -31,13 +32,23 @@
     {id:22,place:'EU',category:'Migration',headline:'Ministers back Russian visa curbs',caption:'',detail:'Non-binding commitments, not an immediate blanket visa ban.',sourceId:'s21',status:'reported',date:'3 Dec',location:{name:'Brussels',lon:4.35,lat:50.85},eventUtc:null,publishedUtc:'2026-12-03T11:54:00Z'},
     {id:23,place:'Brazil',category:'Public security',headline:'Congress enacts security reform',caption:'',detail:'Constitutional reform expands federal public-security coordination.',sourceId:'s22',status:'confirmed',date:'3 Dec',location:{name:'Brasília',lon:-47.88,lat:-15.79},eventUtc:null,publishedUtc:'2026-12-03T16:32:52Z'}
   ];
+  stories.push(...window.ADDITIONAL_EDITION.stories.map(s=>({...s,caption:'',date:'3 Dec',eventUtc:null,publishedUtc:window.ADDITIONAL_EDITION.sources.find(a=>a.id===s.sourceId)?.publishedUtc||null})));
+  const briefTitles = {
+    14:'Mahama urges African bargaining unity',15:'Sylhet mall fire kills a student',16:'Four mayors held in extortion probe',17:'González begins journey home',18:'Jobless claims drop to 181,000',19:'$8.7bn copper investment approved',20:'M5.3 offshore; no tsunami threat',21:'Disability inclusion day observed',22:'Ministers back Russian visa curbs',23:'Congress enacts security reform'
+  };
+  const compactCaptions = {
+    2:'177–65; ratification next.',3:'WMO: record since 1950.',4:'After talks with Xi.',5:'Saudi officials: 4 hurt.',6:'Five-year term finalized.',7:'Charter changes approved.',8:'French vote; Senate next.',9:'40°C forecast in the west.',10:'Nvidia CEO in the Senate.',11:'Ends December: no funds.',12:'Paris intent declaration.',13:'NASA plan: 20:14 UTC.'
+  };
   stories.forEach(s => {
+    if(briefTitles[s.id])s.headline=briefTitles[s.id];
+    if(compactCaptions[s.id])s.caption=compactCaptions[s.id];
+    if(s.id===10)s.headline='Huang: chips were smuggled';
     s.source = sourceNames[s.sourceId];
     if(s.id>13) s.mapExclusionReason='Compact brief; numbered map locates the illustrated deck.';
   });
   window.EDITION = {
     date:'2026-12-03', timezone:'UTC', title:'The world on Thursday, 3 December 2026',
-    expectedStoryCount:23, stories,
+    expectedStoryCount:43, stories, additionalSources:window.ADDITIONAL_EDITION.sources,
     facts: [
       {id:'kyiv-dead',value:4,unit:'people',display:'4',storyId:1,asOfUtc:'2026-12-03T09:15:00Z'},
       {id:'kyiv-injured',value:26,unit:'people',display:'26',storyId:1,asOfUtc:'2026-12-03T09:15:00Z'},
@@ -64,13 +75,14 @@
   const card = (s,lead) => `<article class="story ${lead?'lead':'medium'}" ${lead?'data-lead-card="true"':'data-card="medium"'} data-story-id="${s.id}">
     ${lead?`<div class="story-top"><span class="place"><span class="number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span> ${escape(s.place)}</span>${badge(s)}</div>`:''}
     <div class="scene">${window.drawNewsScene(s.scene)}${lead?`<div class="metric" data-essential data-fact-label="${s.metricFact}">${escape(s.metric)}</div>`:`<span class="scene-number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span>`}</div>
-    ${text(s,'headline','h2','data-essential')}
-    ${text(s,'caption','p','class="caption" data-essential')}
+    ${text(s,'headline','h2',lead?'data-essential':'')}
+    ${text(s,'caption','p',`class="caption" ${lead?'data-essential':''}`)}
     ${lead?credit(s):`<div class="credit"><span data-source-id="${s.sourceId}" data-story-id="${s.id}">${escape(s.source)}</span>${badge(s)}</div>`}
   </article>`;
-  document.getElementById('lead-stories').innerHTML=stories.slice(0,3).map(s=>card(s,true)).join('');
-  document.getElementById('secondary-stories').innerHTML=stories.slice(3,13).map(s=>card(s,false)).join('');
-  document.getElementById('briefs').innerHTML=stories.slice(13).map(s=>`<article class="brief" data-lead-card="brief" data-story-id="${s.id}" title="${escape(s.detail)}"><span class="brief-number" data-story-number="${s.id}">${s.id}</span><span class="brief-place">${escape(s.place)}:</span> ${text(s,'headline','span','data-essential')} <span class="brief-source" data-source-id="${s.sourceId}" data-story-id="${s.id}">· ${escape(s.source)}</span></article>`).join('');
+  const mainLead=stories[0];
+  document.getElementById('lead-stories').innerHTML=`<article class="story lead" data-lead-card="true" data-story-id="1"><div class="scene lead-scene">${window.drawNewsScene(mainLead.scene)}<div class="metric" data-essential>${escape(mainLead.metric)}</div></div><div class="lead-copy"><div class="story-top"><span class="place"><span class="number" data-story-number="1">01</span> UKRAINE · WAR</span>${badge(mainLead)}</div>${text(mainLead,'headline','h2','data-essential')}${text(mainLead,'caption','p','class="caption" data-essential')}${credit(mainLead)}</div></article>`;
+  document.getElementById('secondary-stories').innerHTML=stories.slice(1,13).map(s=>card(s,false)).join('');
+  document.getElementById('briefs').innerHTML=stories.slice(13).map(s=>`<article class="brief" data-lead-card="brief" data-story-id="${s.id}" title="${escape(s.detail)}"><span class="brief-number" data-story-number="${s.id}">${s.id}</span><div class="brief-copy">${text(s,'headline','span','class="brief-headline"')}<div class="brief-meta"><span class="brief-place">${escape(s.place)}</span><span class="brief-source" data-source-id="${s.sourceId}" data-story-id="${s.id}">${escape(s.source)}</span>${badge(s)}</div></div></article>`).join('');
   document.getElementById('timeline-items').innerHTML=window.EDITION.timeline.map(t=>`<span><b>${t.time}</b> ${escape(t.text)}</span>`).join('');
   document.querySelectorAll('[data-story-count]').forEach(el=>{el.textContent=stories.length;el.dataset.storyCount=stories.length;});
   window.renderEditionMap = data => {
@@ -81,8 +93,9 @@
     const pinStories=stories.slice(0,13).filter(s=>s.location&&!s.mapExclusionReason);
     const offsets={1:[22,-16],2:[15,24],4:[-30,-25],5:[-9,20],6:[28,2],7:[35,30],8:[-32,0],9:[8,16],10:[-1,20],11:[-23,35],12:[-3,-7]};
     m.pins=pinStories.map(s=>({...project(s.location.lon,s.location.lat),lon:s.location.lon,lat:s.location.lat,storyId:s.id}));
-    const pins=m.pins.map(p=>{const [dx,dy]=offsets[p.storyId],x=p.x+dx,y=p.y+dy;return `<g class="pin"><path d="M${p.x} ${p.y}L${x} ${y}"/><circle data-pin-story-id="${p.storyId}" cx="${p.x}" cy="${p.y}" r="2.8"/><circle cx="${x}" cy="${y}" r="20" class="pin-label-disc"/><text x="${x}" y="${y+12}" text-anchor="middle" data-pin-label="${p.storyId}">${p.storyId}</text></g>`;}).join('');
-    document.getElementById('world-map').innerHTML=`<svg viewBox="0 0 448 196" xmlns="http://www.w3.org/2000/svg" aria-label="Natural Earth world map with ten city anchors, including shared Paris stories"><defs><clipPath id="land-clip"><rect x="0" y="0" width="448" height="196"/></clipPath></defs><g class="land" clip-path="url(#land-clip)">${land}</g>${pins}</svg>`;
+    const pins=m.pins.map(p=>{const [dx,dy]=offsets[p.storyId],x=p.x+dx,y=p.y+dy;return `<g class="pin"><path d="M${p.x} ${p.y}L${x} ${y}"/><circle data-pin-story-id="${p.storyId}" cx="${p.x}" cy="${p.y}" r="2.8"/><circle cx="${x}" cy="${y}" r="18" class="pin-label-disc"/><text x="${x}" y="${y+10}" text-anchor="middle" data-pin-label="${p.storyId}">${p.storyId}</text></g>`;}).join('');
+    const dots=stories.filter(s=>s.id>13&&s.location).map(s=>{const p=project(s.location.lon,s.location.lat);return `<circle class="brief-dot" data-brief-location="${s.id}" cx="${p.x}" cy="${p.y}" r="2"/>`;}).join('');
+    document.getElementById('world-map').innerHTML=`<svg viewBox="0 0 448 196" xmlns="http://www.w3.org/2000/svg" aria-label="Natural Earth map: numbered illustrated stories and small dots for located briefs"><defs><clipPath id="land-clip"><rect x="0" y="0" width="448" height="196"/></clipPath></defs><g class="land" clip-path="url(#land-clip)">${land}</g>${dots}${pins}</svg>`;
     document.getElementById('map-legend').innerHTML=pinStories.map(s=>`<span data-legend-story-id="${s.id}"><b>${String(s.id).padStart(2,'0')}</b> ${escape(s.location.name)}</span>`).join('');
     window.EDITION_READY=true;
   };

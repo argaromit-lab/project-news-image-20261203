@@ -1,82 +1,299 @@
-/* Original editorial drawings. Every scene shares a palette, not a stock composition. */
+/* Authored editorial illustrations: perspective, natural materials and daylight.
+ * These are interpretive drawings, never documentary reconstructions. */
 (() => {
-  const ink = '#172b3c', blue = '#256786', pale = '#dceeff';
-  const rect = (x,y,w,h,fill,extra='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
-  const line = (x1,y1,x2,y2,stroke=ink,width=2,extra='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
-  const path = (d,fill,extra='') => `<path d="${d}" fill="${fill}" ${extra}/>`;
-  const circle = (x,y,r,fill,extra='') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
-  const windowGrid = (x,y,cols,rows,dx,dy,fill) => Array.from({length:cols*rows},(_,n)=>rect(x+n%cols*dx,y+Math.floor(n/cols)*dy,dx*.58,dy*.55,fill)).join('');
-  const tree = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})">${path('M0 0L-24 45H-13L-30 71H-7V92H6V71H29L12 45H23Z','#39685d')}${path('M0 0V71H29L12 45H23Z','#235449')}</g>`;
-  const person = (x,y,s=1,coat='#bc432e',pose='walk') => `<g transform="translate(${x} ${y}) scale(${s})">${circle(0,-34,7,'#bd8762')}${path('M-7-27Q0-31 8-25L11-1H-11Z',coat)}${path(pose==='reach'?'M-7-24L-27-40L-30-35L-11-12ZM7-23L25-38L29-34L10-8Z':'M-7-24L-18-4L-13-1L-4-14ZM6-24L20-8L16-4L3-15Z',coat)}${path('M-10-1L-16 24H-10L0 4L7 24H14L9-1Z',ink)}</g>`;
-  const hills = (ground='#7b9d9b') => path('M0 114L59 78L93 92L167 48L215 83L276 55L331 96L440 60V240H0Z',ground);
-  const sky = (color=pale) => rect(0,0,440,240,color);
-  const frame = (name,body) => `<svg viewBox="0 0 440 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name}"><title>${name}</title>${body}</svg>`;
-
-  const mall = () => {
-    const distant = [rect(0,98,55,90,'#a0bbc8'),rect(62,66,48,113,'#b4ccd5'),rect(113,88,40,92,'#a0bbc8'),rect(347,79,41,105,'#b0c7ce'),rect(394,110,46,71,'#9ab3bc')].join('');
-    const building = path('M42 100L138 65L376 95L365 187L42 194Z','#e5eced')+path('M138 65L376 95L339 113L42 100Z','#96adb4')+path('M42 100L339 113V194H42Z','#f3f6f3')+path('M339 113L376 95V183L339 194Z','#768f9d');
-    const damage = path('M176 102L203 81L230 92L242 69L265 93L292 89L280 112L296 129L273 152L208 146Z','#3c4b53')+path('M183 113L201 103L213 122L227 95L240 129L255 106L273 141L248 159L204 151Z','#df5d2a')+path('M207 144L224 118L238 146L247 130L256 153L225 163Z','#ffc554');
-    const smoke = path('M226 109Q193 84 214 67Q203 48 230 41Q234 14 270 24Q300 11 328 25Q358 18 381 43Q395 71 440 58V101Q408 94 383 76Q341 84 319 66Q282 75 263 64Q241 81 247 106Z','#667c86', 'opacity=".78"');
-    const rescue = rect(16,185,92,27,'#bb3426')+rect(72,169,27,22,'#ce4b32')+rect(78,173,15,11,'#c4e6ee')+rect(25,187,29,10,'#f5e5bf')+circle(34,212,10,ink)+circle(88,212,10,ink)+circle(34,212,4,'#d6d7cd')+circle(88,212,4,'#d6d7cd')+rect(75,164,12,5,'#245b91');
-    return sky()+distant+rect(0,180,440,60,'#c4c6b8')+building+smoke+damage+path('M170 196L192 183L205 190L212 177L239 195L252 184L279 202Z','#8e9b94')+rescue+person(148,202,.64,'#d0aa43')+person(171,194,.57,'#d0aa43','reach')+path('M142 197Q154 171 196 148', 'none','stroke="#e2f3fa" stroke-width="4"')+line(146,198,141,218,'#4a5860',3);
+  const ink='#183746';
+  const rect=(x,y,w,h,fill,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
+  const path=(d,fill,extra='')=>`<path d="${d}" fill="${fill}" ${extra}/>`;
+  const line=(x1,y1,x2,y2,stroke=ink,width=2,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
+  const circle=(x,y,r,fill,extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
+  const ellipse=(x,y,rx,ry,fill,extra='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" ${extra}/>`;
+  const gradient=(id,stops,extra='')=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1" ${extra}>${stops.map(([offset,color])=>`<stop offset="${offset}" stop-color="${color}"/>`).join('')}</linearGradient>`;
+  function materials(id){
+    return `<defs>${gradient(id+'-sky',[[0,'#c4e4f4'],[1,'#f4f8ef']])}${gradient(id+'-stone',[[0,'#f3dfb5'],[.45,'#d9ba84'],[1,'#b68e5d']])}${gradient(id+'-glass',[[0,'#8ac5d9'],[.5,'#4c8ca6'],[1,'#1e5472']])}${gradient(id+'-white',[[0,'#fffef2'],[1,'#c7d2cd']])}${gradient(id+'-road',[[0,'#a6b9b8'],[1,'#536f79']])}${gradient(id+'-metal',[[0,'#f4f5ed'],[.4,'#c1d0d3'],[1,'#768e9c']])}${gradient(id+'-gold',[[0,'#ffe6a0'],[.5,'#dcac50'],[1,'#a76e28']])}${gradient(id+'-sea',[[0,'#68bbd4'],[1,'#1d577a']])}${gradient(id+'-smoke',[[0,'#456171'],[1,'#92a9b1']])}</defs>`;
+  }
+  const sky=(m,color=null)=>rect(0,0,600,260,color||m('sky'));
+  const glassWindows=(x,y,cols,rows,dx,dy,m)=>Array.from({length:cols*rows},(_,i)=>{
+    const px=x+i%cols*dx,py=y+Math.floor(i/cols)*dy;
+    return rect(px,py,dx*.69,dy*.65,m('glass'))+line(px+2,py+1,px+dx*.58,py+1,'#c5dfe6',1);
+  }).join('');
+  const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${path('M-3 5L-5-37L-15-57L-11-61L-2-46L3-77L7-76L6-47L18-62L21-59L6-36L6 5Z','#6b6952')}${path('M-3-95C-28-101-47-82-38-65C-60-53-48-24-27-29C-15-8 4-21 13-27C42-17 57-42 38-58C43-79 20-99-3-95Z','#5b8a6b')}${path('M-38-65C-58-53-45-29-28-31C-17-14 1-24 12-30C34-20 48-35 39-48C20-38 11-54 1-46C-10-54-24-47-38-65Z','#326d59')}</g>`;
+  const person=(x,y,s=1,coat='#d5a239',pose='stand')=>{
+    const arms=pose==='reach'?'M-8-46Q-19-52-28-66L-34-62Q-24-41-11-31ZM9-45Q18-48 27-59L32-54L13-29Z':'M-8-46L-19-26L-14-15L-9-19L-12-28L-2-38ZM8-44L18-31L19-17L13-16L11-29L3-37Z';
+    return `<g transform="translate(${x} ${y}) scale(${s})">${ellipse(1,8,19,4,'#253f47','opacity=".19"')}${path('M-9-22L-10-6L-17 4L-9 7L-1-5L3-17L8-4L9 7H17L14-8L10-25Z','#253e49')}${path('M-9-49Q1-55 11-47L14-23Q0-17-13-23Z',coat)}${path(arms,coat)}${path('M-11-32L12-31L13-27L-12-28Z','#f2eed0')}${circle(0,-62,8,'#c28e69')}${path('M-9-64Q-9-75 0-75Q11-75 11-63L14-61H-12Z',coat)}${path('M2-61L8-60L6-55L0-54Z','#9e6d54')}${line(-9,6,-16,6,'#172e3b',4)}${line(9,8,18,8,'#172e3b',4)}</g>`;
   };
+  const road=(m,y=210)=>rect(0,y,600,260-y,m('road'))+path(`M0 ${y+23}Q189 ${y+15} 600 ${y+27}`,'none','stroke="#d9e1d8" stroke-width="2" opacity=".6"');
 
-  const parliament = () => {
-    const columns = Array.from({length:12},(_,i)=>rect(68+i*24,129,10,53,'#b68c59')).join('');
-    const seats = Array.from({length:5},(_,r)=>Array.from({length:9+r*2},(_,i)=>{
-      const a=Math.PI+(i+.45)/(9+r*2)*Math.PI, radius=37+r*17;
-      return `<g transform="translate(${343+Math.cos(a)*radius} ${207+Math.sin(a)*radius}) rotate(${a*180/Math.PI+90})">${rect(-4,-5,8,11,r%2?'#387d94':blue)}</g>`;
-    }).join('')).join('');
-    return sky('#fff0c5')+circle(361,49,30,'#ffd36b')+rect(0,180,440,60,'#ccb794')+path('M46 127Q201 32 359 127Z','#c8a474')+path('M66 125Q201 54 339 125Z','#e6cda0')+rect(45,126,315,62,'#f5e7c5')+columns+rect(35,185,338,9,'#a67f55')+rect(28,196,352,6,'#ede0bf')+line(202,71,202,18,ink,3)+rect(204,20,49,9,'#db7a31')+rect(204,29,49,9,'#fffbef')+rect(204,38,49,9,'#38845e')+circle(226,33,3,blue)+`<g transform="translate(59 -4)">${seats}</g>`+person(44,216,.53,ink)+person(69,216,.5,'#79644e');
+  function mall(m){
+    const skyline=[[-10,135,69,175],[53,106,52,199],[111,142,47,161],[633,116,65,188],[705,146,81,160]].map(([x,y,w,h])=>rect(x,y,w,h,'#abc6d0')+rect(x+6,y+10,w-12,3,'#d8e7e6')).join('');
+    const building=path('M77 207L245 150L700 193L652 327L75 346Z','#aababc')
+      +path('M77 207L245 150L700 193L650 224Z','#9cb3bc')
+      +path('M78 217L650 234V331L78 347Z',m('white'))
+      +path('M650 224L700 193V310L650 331Z','#6b8c9d')
+      +path('M86 242L642 252V290L85 294Z','#c7d2cf')
+      +path('M90 251L641 261V287L90 291Z',m('glass'))
+      +path('M110 251L144 252L119 291L90 291ZM232 254L263 255L238 290L207 290ZM546 259L577 260L554 287L523 288Z','#dcebed','opacity=".45"')
+      +Array.from({length:17},(_,i)=>path(`M${100+i*31} ${251+i*.55}V${291-i*.26}H${105+i*31}V${251+i*.55}Z`,'#d8e3dd')).join('')
+      +path('M85 303L643 302V330L85 344Z','#dbe3dd')
+      +path('M271 246L338 247V337L270 339Z','#e9eee7')
+      +path('M279 263L330 264V336L279 337Z','#3a6578')
+      +line(303,267,303,335,'#b4d3d8',3)
+      +path('M465 224L487 199L511 218L535 202L560 227L590 216L599 246L568 273L500 267Z','#273b46');
+    const smoke=path('M516 244C480 216 452 204 462 180C420 157 441 124 474 121C444 93 466 63 506 65C517 34 555 30 582 46C607 19 650 32 665 56C698 40 727 57 733 83C752 77 780 89 800 105V193C767 181 744 172 725 164C703 175 676 164 657 145C630 155 600 142 586 129C558 136 541 148 546 167C563 186 553 207 535 229Z',m('smoke'))
+      +path('M502 215C493 184 521 176 506 153C482 133 506 108 533 120C548 95 579 105 586 121C614 113 640 126 656 145C614 160 586 160 566 186C549 205 553 229 535 247Z','#49606b','opacity=".7"')
+      +path('M581 52C615 45 635 70 654 80C681 74 700 97 717 108C752 109 771 128 800 140V163C764 156 742 140 716 140C685 147 666 127 644 113C618 117 590 103 571 90Z','#b8c8cb','opacity=".55"');
+    const fire=path('M478 249C466 231 474 223 487 204C485 224 500 220 507 238C509 215 528 203 530 179C552 202 544 219 559 236C562 217 575 211 583 211C575 232 594 247 572 267L504 273Z','#e66b2c')
+      +path('M495 258C493 243 511 239 513 225C523 239 526 246 526 250C539 235 539 229 541 215C559 229 549 245 560 250C568 241 572 237 576 235C577 251 569 264 555 270L515 274Z','#ffc64e')
+      +path('M521 263Q530 250 536 243Q538 256 548 259L553 270H521Z','#fff1a0');
+    const truck=ellipse(603,393,123,15,'#355663','opacity=".27"')
+      +path('M503 327H637L668 351V389H501Z','#a92f2d')
+      +path('M503 327H637L648 337H505Z','#ef7250')
+      +path('M638 338L663 353V370H638Z','#d4e7e9')
+      +rect(514,346,101,29,'#dce3db')+line(516,353,614,353,'#879fa4',2)+line(516,362,614,362,'#879fa4',2)
+      +rect(502,376,165,7,'#f1df9f')+rect(629,342,5,31,'#f4dcb1')
+      +rect(628,321,15,7,'#2076a0')+rect(646,325,12,6,'#e9ca8b')
+      +[527,641].map(x=>circle(x,389,15,'#193846')+circle(x,389,8,'#bacbc9')+circle(x,389,4,'#4e6974')).join('')
+      +line(520,319,625,319,'#e1e8dd',4)+line(527,313,617,313,'#9eafb1',4);
+    return rect(0,0,800,460,m('sky'))+skyline+rect(0,304,800,156,m('road'))
+      +path('M0 333L800 316','none','stroke="#dde6df" stroke-width="8"')
+      +building+smoke+fire
+      +path('M377 344L399 331L417 341L438 325L461 344L480 334L508 350Z','#6d827f')
+      +path('M408 351L453 341L468 351L488 345L515 359L450 365Z','#b2c2bb')
+      +truck+person(377,377,1.02,'#c6a349','reach')+person(425,371,.89,'#d3ad42')
+      +person(705,374,.84,'#cfab4a')
+      +path('M354 374C402 405 425 416 501 407C583 396 640 412 709 423','none','stroke="#283f49" stroke-width="5"')
+      +path('M351 314Q391 257 490 251','none','stroke="#e2f3ef" stroke-width="3" opacity=".9"')
+      +path('M354 316Q399 268 491 252','none','stroke="#f7fff3" stroke-width="1"')
+      +path('M308 409L444 393L481 398L338 424Z','#c6dbd7','opacity=".48"')
+      +path('M560 424L646 414L695 422L603 434Z','#d8e4d8','opacity=".34"');
+  }
+
+  function parliament(m){
+    const colonnade=Array.from({length:25},(_,i)=>{
+      const x=95+i*16.5,edge=Math.abs(i-12)/12,y=127+edge*13;
+      return rect(x,y,7,62-edge*3,'#ac7c4c')+rect(x-1,y,10,5,'#f9e7ba')+rect(x-1,188,10,5,'#cba873');
+    }).join('');
+    return sky(m)+circle(491,63,28,'#ffe3a1')
+      +path('M38 204Q302 190 571 204V260H38Z','#abbb9d')
+      +path('M69 139Q298 41 527 139V194Q298 170 69 194Z',m('stone'))
+      +path('M58 139Q298 39 540 139L524 147Q298 64 75 147Z','#e4c48a')
+      +path('M81 146Q299 76 517 146V194H81Z','#f1dbab')
+      +path('M93 146Q297 94 505 146V184H93Z','#6b695b')+colonnade
+      +path('M62 195Q302 179 535 195V204H62Z','#987047')
+      +path('M47 208Q302 190 550 208V216H47Z','#d6c29e')
+      +path('M34 222Q302 203 565 222V228H34Z','#f0e1bd')
+      +line(298,79,298,20,'#435a5e',3)+rect(301,23,60,11,'#dc8335')+rect(301,34,60,11,'#fdf9e7')+rect(301,45,60,11,'#33875b')+circle(329,39,4,'#285a86')
+      +tree(37,214,.65)+tree(563,211,.59)+person(233,228,.51,'#305f77')+person(365,230,.48,'#9b583b')
+      +path('M270 224L322 224L350 260H246Z','#b1bcb1');
+  }
+
+  function elnino(m,id){
+    return sky(m,'#e6f1ee')+`<defs><radialGradient id="${id}-ocean" cx="32%" cy="25%" r="80%"><stop offset="0" stop-color="#a8deeb"/><stop offset=".57" stop-color="#378eb0"/><stop offset="1" stop-color="#194a76"/></radialGradient><clipPath id="${id}-orb"><circle cx="313" cy="130" r="119"/></clipPath></defs>`
+      +circle(313,130,124,'#d5e3d9')+circle(313,130,119,m('ocean'))
+      +`<g clip-path="${m('orb')}">`
+      +path('M242 17L270 33L259 49L243 67L224 76L218 100L236 119L256 126L263 148L255 167L272 186L283 208L312 233L325 209L330 184L347 158L340 137L310 117L295 99L301 80L284 60L301 40L288 13Z','#a6bf9a')
+      +path('M386 46L399 69L416 82L405 105L411 123L395 143L377 128L365 103L351 91L364 67Z','#c4d0a7')
+      +path('M198 126Q257 102 312 122Q362 141 429 128L434 155Q365 171 309 148Q252 129 195 151Z','#eaa846')
+      +path('M199 136Q258 114 312 136Q370 155 433 139','none','stroke="#d95a34" stroke-width="13"')
+      +path('M228 46Q281 72 416 67M200 93Q299 118 431 95M206 181Q298 192 416 177','none','stroke="#d9f0eb" stroke-width="1.1" opacity=".38"')
+      +path('M312 11Q245 118 313 249M335 13Q398 126 334 244','none','stroke="#d9f0eb" stroke-width="1.1" opacity=".32"')+'</g>'
+      +circle(88,59,27,'#f3c06b')
+      +path('M32 175Q62 150 92 174T152 175L171 260H0Z','#8fc6d1')
+      +path('M0 210Q49 190 99 209T201 210T303 210T405 210T507 210T609 210V260H0Z','#418ca7')
+      +path('M0 233Q52 212 107 232T217 232T327 232T437 232T547 232T657 232V260H0Z','#245b7b')
+      +path('M456 67C452 48 479 38 488 52C507 40 526 56 522 70C542 69 551 91 537 99H447C431 91 440 72 456 67Z','#fffdf1')
+      +path('M474 117L465 138M496 119L487 142M518 118L509 139','none','stroke="#4c9bb5" stroke-width="3"');
+  }
+
+  function train(m){
+    return sky(m,'#e9e8d6')+path('M0 172L600 124V260H0Z','#9cafab')
+      +path('M0 222L600 171V260H0Z','#667b7e')
+      +Array.from({length:17},(_,i)=>line(i*39,222-i*2.5,i*39+19,255-i*3.1,'#9caca5',7)).join('')
+      +line(0,231,600,179,'#263f4b',5)+line(0,256,600,201,'#263f4b',5)
+      +path('M31 88Q39 64 67 66L475 85Q513 87 547 119L565 170L34 208Z','#204f4c')
+      +path('M40 88Q74 61 114 70L479 86Q506 91 523 105L40 109Z','#47766b')
+      +path('M36 112L525 112L540 139L36 158Z','#e8d6a0')
+      +path('M36 161L549 142L556 156L35 181Z','#a94b35')
+      +path('M35 184L558 160L561 173L35 207Z','#143b3d')
+      +Array.from({length:15},(_,i)=>rect(58+i*29,116,18,24,m('glass'))+line(59+i*29,119,74+i*29,119,'#b9d4d1',1)).join('')
+      +path('M490 99L516 106L535 130L498 130Z','#aacbd3')
+      +path('M541 135L551 147L545 151L535 144Z','#f2cf87')
+      +[84,175,266,357,475,520].map(x=>ellipse(x,199-x*.04,12,9,'#233d43')).join('')
+      +path('M0 208L172 191L178 213L0 235Z','#b8c6bc')
+      +line(0,205,173,188,'#e1e3cd',4)+person(58,214,.63,'#283f4b')+person(108,207,.55,'#7c6750');
+  }
+
+  function tower(m){
+    return sky(m)+path('M0 219L600 200V260H0Z','#d5b88b')
+      +path('M16 216L33 112L99 99L104 215Z','#c7cfc5')
+      +path('M140 203L149 81L167 58L186 81L195 201Z','#a7b7b6')
+      +path('M338 205L345 32L443 10L446 208Z',m('glass'))
+      +path('M317 207L328 50L345 32L338 205Z','#54798d')
+      +Array.from({length:7},(_,i)=>line(344,54+i*21,443,39+i*24,'#bad6db',1.5)).join('')
+      +[362,385,409,433].map(x=>line(x,29-(x-345)*.18,x,206,'#c1d8d7',1.4)).join('')
+      +path('M349 50L364 42L376 55L396 46L408 69L391 85L361 83L350 68Z','#263e4e')
+      +path('M373 59C350 41 362 26 378 31C363 7 390-3 406 11C424-4 448 8 449 25C480 15 497 35 492 53C527 46 545 70 572 74V102C537 96 514 82 491 84C465 90 451 70 431 65C406 77 390 67 373 59Z',m('smoke'),'opacity=".9"')
+      +path('M479 207L485 107L557 87L565 209Z','#9bb6bb')+glassWindows(494,119,3,4,20,19,m)
+      +path('M0 229L600 218V260H0Z',m('road'))
+      +path('M0 230L599 218','none','stroke="#f0dfbf" stroke-width="3"')
+      +person(272,224,.63,'#d6a03b')+person(300,222,.57,'#c48d35')
+      +rect(379,222,103,23,'#b43f33','rx="3"')+path('M445 210H470L482 224H445Z','#c6593f')
+      +rect(450,214,18,10,'#c3dce1')+circle(398,246,7,ink)+circle(467,246,7,ink);
+  }
+
+  function court(m){
+    return sky(m)+path('M0 210L600 197V260H0Z','#a4bda9')
+      +rect(50,92,351,105,m('white'))+rect(104,57,241,139,'#dce2d8')
+      +rect(124,68,199,23,'#b6c5c0')+line(133,74,314,74,'#f3f6e9',3)
+      +rect(68,111,315,64,'#688b94')
+      +Array.from({length:13},(_,i)=>rect(72+i*24,107,10,82,'#e9e6d4')).join('')
+      +rect(156,102,138,93,'#f3edda')+rect(177,116,96,80,'#426b7b')
+      +rect(204,119,7,75,'#e6e9d8')+rect(236,119,7,75,'#e6e9d8')
+      +path('M40 198H411L424 205H26Z','#819a99')+rect(25,209,403,7,'#cbd4c8')
+      +line(364,82,364,20,'#556d77',2)+rect(368,23,57,36,'#fdfbef')
+      +path('M389 34A8 8 0 0 1 405 42A8 8 0 0 1 389 34Z','#ba4839')
+      +path('M389 34A8 8 0 0 0 405 42A8 8 0 0 0 389 34Z','#2d618d')
+      +line(373,28,381,31,'#263e4a',2)+line(410,50,419,53,'#263e4a',2)
+      +`<g transform="translate(475 103) rotate(25)">${rect(-45,-26,119,40,'#9c6741','rx="7"')}${rect(-38,-24,12,37,'#dcac6b')}${rect(53,-24,12,37,'#dcac6b')}${rect(-8,15,18,108,'#71442f','rx="5"')}${rect(-6,16,4,96,'#b6824f')}</g>`
+      +ellipse(479,223,75,12,'#8e704f')+rect(403,217,150,17,'#5d4433','rx="5"')
+      +tree(17,218,.52)+person(306,218,.46,'#33556d');
+  }
+
+  function charter(m){
+    return sky(m,'#e5eee4')+path('M0 158L67 119L130 141L213 83L286 131L372 99L458 145L600 114V260H0Z','#9ab5a1')
+      +path('M0 211L120 188L286 216L457 184L600 213V260H0Z','#688e79')
+      +ellipse(262,238,187,12,'#365c52','opacity=".26"')
+      +path('M117 58L335 50L374 223L127 238Z','#b0b7a4')
+      +path('M108 50L323 43L362 213L120 230Z',m('white'))
+      +path('M123 61L313 54L344 202L132 216Z','#fff8df')
+      +path('M144 91L290 87M149 110L302 105M154 129L305 124M159 148L299 143M164 167L268 163','none','stroke="#82978b" stroke-width="4"')
+      +path('M147 74L241 71','none','stroke="#365e62" stroke-width="7"')
+      +path('M266 190Q275 174 281 190Q290 170 298 187L318 181','none','stroke="#315e77" stroke-width="2.3"')
+      +`<g transform="translate(400 55) rotate(24)">${rect(-10,0,20,151,'#ad7d3b','rx="4"')}${rect(-10,0,5,145,'#e1bc71')}${path('M-10 151H10L0 177Z','#e8c898')}${path('M-3 171H3L0 180Z','#294b54')}${rect(-10,-8,20,19,'#344f5d','rx="3"')}</g>`
+      +circle(372,203,23,'#b45438')+circle(372,203,17,'#cd7850')
+      +path('M360 202L370 211L386 192','none','stroke="#fff1bf" stroke-width="4"')
+      +line(489,57,489,210,'#4a6c68',3)+path('M492 61Q535 53 571 66V82Q529 70 492 78Z','#347a51')
+      +path('M492 78Q535 70 571 82V98Q529 86 492 94Z','#e8c757')
+      +path('M492 94Q535 86 571 98V114Q529 102 492 110Z','#b34634');
+  }
+
+  function haiti(m){
+    return sky(m)+path('M27 119L165 64L304 119Z',m('stone'))
+      +path('M47 116L167 78L283 116Z','#efe0bb')+rect(43,124,248,79,'#bca77d')
+      +rect(58,128,219,68,'#747e72')
+      +[70,105,140,175,210,245].map(x=>rect(x,128,13,73,'#eee0ba')+rect(x-3,124,19,6,'#fbebc5')).join('')
+      +rect(29,204,277,9,'#9b977d')+rect(19,218,299,7,'#e3d7b8')
+      +line(165,64,165,21,'#4d656e',2)+rect(168,24,15,31,'#2b5c8a')+rect(183,24,15,31,'#fffdf0')+rect(198,24,15,31,'#b74d40')
+      +`<g transform="translate(368 40) rotate(8)">${path('M9 9L177 1L184 190L0 201Z','#9aafa9','opacity=".45"')}${path('M0 0H172V188H0Z',m('white'))}${path('M129 0V42H172Z','#cbbd99')}${path('M129 0L172 42L140 33Z','#f7edd1')}${line(25,59,141,59,'#607d83',4)}${line(25,78,144,78,'#8b9c95',4)}${line(25,98,144,98,'#8b9c95',4)}${line(25,118,117,118,'#8b9c95',4)}${rect(23,137,105,25,'#285c7b')}${line(31,148,119,148,'#e5ddbb',2)}${circle(137,160,17,'#b24b3b')}${circle(137,160,11,'#d17c57')}</g>`
+      +person(319,224,.57,'#33586a')+tree(22,222,.47);
+  }
+
+  function heat(m){
+    return sky(m,'#f9e3ae')+circle(473,54,35,'#f1b453')
+      +path('M0 144Q175 134 355 146T600 151V224H0Z','#8db8c3')
+      +path('M0 170Q101 161 206 172T418 172T630 176V240H0Z','#43869d')
+      +path('M69 197L301 185L331 202L82 220Z','#9d8b6c')
+      +path('M79 185L111 129Q135 144 144 185Z',m('white'))
+      +path('M112 183L154 79Q181 107 187 182Z','#fff9df')
+      +path('M154 185L183 113Q204 132 212 182Z',m('white'))
+      +path('M193 182L234 94Q261 126 268 181Z','#fffbed')
+      +path('M239 181L270 129Q292 147 301 181Z',m('white'))
+      +path('M111 183L154 79L151 183Z','#d6d8c6')
+      +path('M193 182L234 94L229 182Z','#d4d6c4')
+      +path('M79 187L301 182V198L80 210Z','#577987')
+      +path('M0 225L600 210V260H0Z','#c5a66b')
+      +path('M365 61C365 43 394 43 394 61V161C422 189 402 224 379 224C352 224 335 190 365 162Z','#fdf7df','stroke="#b78046" stroke-width="2"')
+      +path('M379 86V184','none','stroke="#bd4933" stroke-width="9" stroke-linecap="round"')
+      +circle(379,190,17,'#c75235')+circle(373,184,5,'#e58a53')
+      +[83,104,125,146].map(y=>line(387,y,394,y,'#96734d',2)).join('')
+      +path('M443 123Q431 139 444 155M471 117Q458 133 471 150M500 125Q489 141 501 155','none','stroke="#c88b4b" stroke-width="2.5"')
+      +tree(37,228,.69)+person(543,226,.59,'#416a77');
+  }
+
+  function hearing(m){
+    const wall=rect(0,0,600,260,'#c5d3ca')+rect(0,44,600,8,'#e3e8d8')+rect(0,56,600,5,'#91aca5')
+      +[33,82,131,180,229,278,327,376,425,474,523,572].map(x=>rect(x,66,23,103,'#b4c5bc')).join('');
+    const witness=ellipse(232,222,81,13,'#624b39','opacity=".3"')
+      +path('M170 179Q179 132 212 128H245Q281 138 291 185L279 236H169Z','#273e46')
+      +path('M210 137L227 157L245 134L257 222H199Z','#20343c')
+      +path('M211 132L227 158L223 177L203 146Z','#55717a')
+      +ellipse(227,98,28,34,'#c79976')
+      +path('M198 100Q192 66 220 59Q255 55 259 84L249 98L245 76Q224 86 207 74L207 103Z','#6b7979')
+      +path('M203 83Q212 62 237 67L254 79L250 69Q213 45 200 74Z','#a8b4ad')
+      +path('M227 97L231 108L225 110','none','stroke="#996b53" stroke-width="1.8"')
+      +path('M214 119Q225 124 237 118','none','stroke="#805c4a" stroke-width="1.5"')
+      +line(209,94,221,94,'#4b5b59',2)+line(235,94,246,94,'#4b5b59',2)
+      +path('M274 184Q296 163 312 177L326 194L313 203L290 194Z','#c38e69');
+    return sky(m)+wall+rect(0,177,600,83,'#856044')
+      +rect(0,171,600,12,'#c4a06c')
+      +[20,115,210,305,400,495].map(x=>rect(x,192,79,53,'#9f7851')+rect(x+4,196,71,2,'#c4a478')).join('')
+      +line(85,41,85,180,'#65777a',3)+rect(89,45,58,43,'#eee8d0')
+      +[48,58,68,78].map(y=>rect(89,y,58,4,'#ad493c')).join('')+rect(89,45,25,22,'#345c80')
+      +witness+line(287,195,318,130,'#234451',4)+line(317,129,334,121,'#234451',4)+ellipse(338,120,10,5,'#172f40','transform="rotate(-20 338 120)"')
+      +`<g transform="translate(428 86) rotate(-6)">${rect(-18,-18,124,110,'#376956','rx="4"')}${rect(5,4,78,65,'#b99d58')}${rect(13,12,62,49,'#1f4d48')}${Array.from({length:7},(_,i)=>line(-25,-9+i*16,-18,-9+i*16,'#e0c77e',3)+line(107,-9+i*16,117,-9+i*16,'#e0c77e',3)).join('')}${line(16,18,70,18,'#6e9a80',1)}</g>`;
+  }
+
+  function monitors(m){
+    return sky(m,'#f2ead4')
+      +path('M0 150L87 105L156 133L245 79L337 135L411 102L512 139L600 112V260H0Z','#9cb7a1')
+      +path('M0 206L600 190V260H0Z','#c2ab77')
+      +path('M315 180L390 96L465 181Z','#f6f0d8')+path('M390 96L401 181H465Z','#c5cdb4')
+      +rect(326,179,128,36,'#d8dfc9')+path('M377 160H405L414 215H368Z','#526f65')
+      +line(390,100,390,179,'#e2e3cb',2)+line(315,181,305,214,'#8a9277',1.5)+line(464,181,477,215,'#8a9277',1.5)
+      +ellipse(151,225,113,12,'#8c895e','opacity=".45"')
+      +path('M40 165H187L221 191V217H40Z',m('white'))
+      +path('M151 142H194L221 173V191H151Z','#e7eddb')
+      +rect(158,151,31,28,m('glass'))+path('M192 151L211 174H192Z','#6b9aab')
+      +rect(52,174,87,26,'#d9e3db')+rect(57,181,75,5,'#7fabb9')
+      +line(47,207,218,207,'#a3b4aa',3)+rect(43,213,180,6,'#3e5a5e')
+      +[74,192].map(x=>circle(x,217,16,'#24434a')+circle(x,217,8,'#b0c1bb')).join('')
+      +rect(153,134,34,6,'#779ea9')+line(193,143,198,109,'#536e72',2)
+      +person(268,222,.87,'#668c99')+path('M259 161Q266 148 276 161Z','#a9d4df')
+      +tree(540,219,.85)+path('M486 213V143L512 147V216','none','stroke="#a59161" stroke-width="3"');
+  }
+
+  function deterrent(m){
+    return sky(m)+path('M0 215L600 200V260H0Z','#b9c7b7')
+      +path('M100 215L136 55L172 215M115 148H159M109 176H165M126 100H146','none','stroke="#52778a" stroke-width="5"')
+      +path('M109 215Q136 169 163 215Z','#d1dcca')
+      +line(136,55,136,31,'#52778a',2)+rect(92,214,88,5,'#5b7f8a')
+      +path('M205 204L299 177L347 202L251 232Z','#8eaaa8')
+      +path('M210 204L295 184L337 202L253 224Z','#c6d2bf')
+      +`<g transform="translate(368 35)">${path('M0 16Q74-7 148 16V96Q137 156 74 190Q13 156 0 96Z','#1e506c')}${path('M10 23Q75 3 137 23V95Q128 146 74 176Q23 148 10 95Z','#a8c0c5')}${path('M20 31Q75 15 127 31V94Q119 137 74 163Q31 136 20 94Z','#f6f0d8')}${path('M33 63H115V121Q98 143 74 151Q47 139 33 121Z','#b6473b')}${rect(56,63,11,82,'#fff4dc')}${rect(33,91,82,11,'#fff4dc')}${path('M20 31Q75 15 127 31','none','stroke="#eaf1e4" stroke-width="2"')}</g>`
+      +person(254,229,.64,'#2e4d60')+person(290,227,.63,'#527782')
+      +path('M263 196L274 194L279 198','none','stroke="#c39370" stroke-width="4"')
+      +tree(566,223,.59);
+  }
+
+  function clipper(m,id){
+    const stars=[[20,35],[71,78],[123,22],[163,108],[241,31],[288,58],[369,21],[424,49],[555,31],[571,146],[474,184],[525,231]];
+    return sky(m,'#163d59')+stars.map(([x,y],i)=>circle(x,y,i%3===0?1.5:.9,'#e8ecde')).join('')
+      +`<defs><radialGradient id="${id}-earth" cx="65%" cy="12%" r="90%"><stop offset="0" stop-color="#90d6e4"/><stop offset=".6" stop-color="#267ea5"/><stop offset="1" stop-color="#154264"/></radialGradient><clipPath id="${id}-planet"><circle cx="76" cy="324" r="177"/></clipPath></defs>`
+      +circle(76,324,185,'#8fcad6')+circle(76,324,177,m('earth'))
+      +`<g clip-path="${m('planet')}">${path('M-14 175L38 159L78 175L99 202L130 215L142 242L120 265L95 277L73 254L53 225L17 218L-14 194Z','#b1c79a')}${path('M4 191Q61 183 87 199M105 217Q156 223 175 248M-30 237Q6 219 47 236','none','stroke="#e0f1df" stroke-width="9" opacity=".8"')}</g>`
+      +path('M105 122Q225 234 382 134T614 93','none','stroke="#b3d7db" stroke-width="1.5" stroke-dasharray="6 6"')
+      +`<g transform="translate(350 126) rotate(-16)">${rect(-153,-29,114,59,'#234d79','stroke="#b1cbd4" stroke-width="2"')}${rect(41,-29,114,59,'#234d79','stroke="#b1cbd4" stroke-width="2"')}${Array.from({length:6},(_,i)=>line(-147+i*20,-27,-147+i*20,28,'#82b0c8',1)+line(48+i*20,-27,48+i*20,28,'#82b0c8',1)).join('')}${[-10,10].map(y=>line(-152,y,-39,y,'#7ba7bd',1)+line(41,y,154,y,'#7ba7bd',1)).join('')}${line(-39,0,41,0,'#d3c8a3',6)}${path('M-29-29H24L35-16V25L18 37H-29Z',m('gold'))}${path('M24-29L35-16V25L24 16Z','#9c783d')}${rect(-24,-22,42,44,'#e8c46d')}${line(-21,-14,14,-14,'#fff1b4',2)}${path('M-15-34Q-2-67 18-34Q1-27-15-34Z',m('metal'))}${line(1,-51,1,-72,'#d7dfd5',2)}${line(-22,35,-42,58,'#d7b463',2)}${line(17,36,31,57,'#d7b463',2)}${rect(-46,56,11,5,'#cfd8cd')}</g>`
+      +circle(555,206,26,'#d6b88c')+path('M532 196L578 202M529 206L581 213M537 220L574 225','none','stroke="#a88266" stroke-width="4"')
+      +path('M534 191Q551 176 566 183','none','stroke="#f3dfb0" stroke-width="3"');
+  }
+
+  const scenes={
+    mall:['Fire crews outside a Kyiv shopping centre damaged in a Russian attack',mall,800,460],
+    parliament:['Indian Parliament colonnade in daylight with the national flag',parliament],
+    elnino:['Pacific warming illustrated on a shaded globe above ocean waves',elnino],
+    train:['An armoured passenger train at a platform after a China visit',train],
+    tower:['A damaged glass office tower in Riyadh with emergency responders',tower],
+    court:['A Korean civic court building, national flag and wooden judicial gavel',court],
+    charter:['A signed constitutional document, pencil and Ethiopian flag',charter],
+    haiti:['French Assembly architecture beside a document reviewing Haiti indemnity',haiti],
+    heat:['Sydney Opera House by the harbour under a hot sun and thermometer',heat],
+    hearing:['An illustrated Senate witness at a microphone beside a semiconductor',hearing],
+    monitors:['A white ceasefire monitoring vehicle and personnel at a field camp',monitors],
+    deterrent:['Paris landmark and Danish shield representing deterrence cooperation',deterrent],
+    clipper:['Europa Clipper with detailed solar arrays on a planned Earth flyby',clipper]
   };
-
-  const elnino = () => {
-    const globe = circle(245,120,104,'#f5f1db')+circle(245,120,93,'#4199b3')+path('M217 29L238 41L223 57L212 76L187 72L175 95L193 115L214 121L222 146L211 165L219 193L247 207L254 187L272 170L282 141L270 115L243 105L249 86L234 67L253 54L247 29Z','#b2c4a0')+path('M307 57L320 82L329 101L318 112L325 126L312 136L291 119L280 91Z','#c4cfaa');
-    const warm = path('M150 112Q204 88 261 110Q303 130 335 115L335 140Q294 160 247 139Q192 119 151 137Z','#f5b044')+path('M152 123Q205 105 259 125Q300 142 335 128','none','stroke="#d95e34" stroke-width="14"')+path('M166 147Q207 134 237 145','none','stroke="#2f6d8d" stroke-width="2"');
-    const waves = [182,198,214,230].map((y,i)=>path(`M0 ${y}Q44 ${y-12} 88 ${y}T176 ${y}T264 ${y}T352 ${y}T440 ${y}V240H0Z`,['#3a8198','#2a6c86','#1e5977','#174561'][i])).join('');
-    return sky('#dff2f0')+circle(75,49,29,'#ffc65f')+globe+warm+path('M73 136C43 114 49 93 66 91C75 78 98 93 87 108L73 136Z','#e87747')+path('M354 32Q372 8 393 32Q422 32 418 55H350Q335 40 354 32Z','#f5faf6')+waves+path('M22 88L35 63M31 95L45 70M381 85L390 69M401 85L410 69','none','stroke="#397f99" stroke-width="3"');
-  };
-
-  const train = () => sky('#f4dfbf')+path('M0 134L440 101V240H0Z','#8c9690')+path('M0 180L440 154V240H0Z','#6b7777')+path('M26 83Q27 67 50 66H352Q386 69 406 98L422 147L25 170Z','#2c655d')+path('M28 91L391 91L400 110L28 131Z','#e2cb8d')+path('M25 142L413 118L417 133L25 157Z','#a84834')+windowGrid(45,96,11,1,29,23,'#274a4c')+path('M354 79L385 86L399 106L365 106Z','#bbd4d6')+line(29,199,433,167,'#273b42',6)+line(0,225,440,188,'#273b42',6)+Array.from({length:14},(_,i)=>line(i*34,197-i*2.1,i*34+12,219-i*2.4,'#9a9c8e',5)).join('')+person(43,190,.75,'#263a3f')+rect(53,173,13,20,'#a65937');
-
-  const tower = () => sky('#e5eff1')+rect(0,192,440,48,'#d4b58c')+path('M39 199L58 81L113 67L114 198Z','#bdc9c6')+path('M275 197L282 46L359 23L361 202Z','#4e8799')+path('M282 46L302 58L300 199L275 197Z','#3e697b')+windowGrid(309,66,3,7,14,17,'#b1d7dc')+path('M303 68L323 55L339 69L332 87L344 98L320 110L309 93Z','#354b52')+path('M318 71Q283 44 305 32Q295 12 326 14Q340 0 364 13Q393 8 401 36L440 44V68Q401 52 385 57Q360 48 348 67Z','#789198', 'opacity=".7"')+path('M157 182L162 72L177 50L191 71L197 182Z','#96a5a1')+rect(137,179,73,31,'#d1b990')+person(244,208,.73,'#d5a649')+person(267,207,.67,'#df6c42')+rect(370,202,56,19,'#b84231')+circle(381,222,6,ink)+circle(417,222,6,ink);
-
-  const court = () => sky('#dce9e5')+rect(0,187,440,53,'#b6bba5')+path('M29 105L173 51L315 105Z','#55717a')+path('M55 110H291V188H55Z','#f1e6c7')+[77,120,163,206,249].map(x=>rect(x,113,17,74,'#bca584')).join('')+rect(36,190,275,10,'#d4c4a2')+rect(26,204,296,8,'#8c9690')+`<g transform="translate(339 80) rotate(30)">${rect(-13,-12,76,29,'#9d654b','rx="5"')}${rect(12,13,15,100,'#754b3d')}${line(-3,-12,-3,16,'#ebc68d',4)}${line(51,-12,51,16,'#ebc68d',4)}</g>`+rect(303,201,111,17,'#5b4740','rx="3"')+person(51,214,.51,ink);
-
-  const charter = () => sky('#e6f1d9')+hills('#9ab4a0')+rect(0,199,440,41,'#b4b99a')+path('M44 83L211 73L235 196L55 212Z','#fff8e2')+path('M211 73L223 80L245 197L235 196Z','#cbbd9e')+path('M67 108L184 99M71 129L194 119M75 150L196 140M78 171L155 164','none','stroke="#73948a" stroke-width="5"')+path('M302 74L340 160L367 154L327 64Z','#a96639')+path('M302 74L327 64L317 46Z',ink)+path('M340 160L367 154L356 177Z','#e7c29b')+circle(308,174,39,'#bd5c35')+path('M286 174L301 188L332 156','none','stroke="#fff2c8" stroke-width="8"')+line(373,48,373,157,ink,3)+rect(374,53,55,13,'#387858')+rect(374,66,55,13,'#e6c94e')+rect(374,79,55,13,'#bd4837');
-
-  const haiti = () => sky('#e5eef1')+rect(0,194,440,46,'#b7b4a0')+path('M25 97L128 60L227 97Z','#8c8b78')+rect(38,102,177,85,'#e2d1a6')+[56,89,122,155,188].map(x=>rect(x,108,11,72,'#a49c80')).join('')+rect(25,187,204,9,'#6a7e80')+`<g transform="translate(248 49) rotate(8)">${rect(0,0,139,162,'#fff7df')}${path('M96 0V40H139Z','#e2cba1')}${line(22,66,117,66,'#758c90',4)}${line(22,85,117,85,'#758c90',4)}${line(22,104,101,104,'#758c90',4)}${rect(20,120,94,17,'#316b81')}</g>`+line(275,49,275,14,ink,2)+rect(277,15,19,28,'#315b98')+rect(296,15,19,28,'#fff9e9')+rect(315,15,19,28,'#ba4a3c')+person(236,211,.58,'#343c53');
-
-  const heat = () => sky('#ffe4a6')+circle(348,54,38,'#f5a72f')+path('M0 188Q70 162 126 186T252 184T378 181T504 182V240H0Z','#c78b58')+path('M67 174L87 132L111 171Z','#f7f0d7')+path('M82 171L105 101L125 169Z','#f3f2dc')+path('M103 169L127 121L144 168Z','#e7e8d1')+path('M129 167L161 115L172 167Z','#fffae6')+rect(56,174,137,12,'#526e78')+path('M221 79Q228 68 235 79V155Q252 175 240 190Q220 203 207 187Q196 171 214 157V79Z','#f8f4dc', 'stroke="#a36441" stroke-width="3"')+path('M224 100V172','none','stroke="#c8432c" stroke-width="8"')+circle(224,175,13,'#c8432c')+tree(23,118,.65)+path('M277 129Q263 145 277 158M303 118Q288 136 303 150M327 125Q313 143 327 159','none','stroke="#cb7140" stroke-width="3"')+person(382,204,.7,'#74644c');
-
-  const hearing = () => sky('#dcebdc')+rect(0,151,440,89,'#956c4c')+rect(0,145,440,13,'#be9870')+Array.from({length:6},(_,i)=>rect(11+i*71,166,56,55,'#a8815c')).join('')+`<g transform="translate(90 103)">${circle(0,-36,19,'#c39373')}${path('M-19-38Q-20-66 4-60Q26-60 20-31L13-48L-9-50Z','#4d5552')}${path('M-26-12Q0-27 27-12L36 50H-38Z','#283b3e')}${path('M-11-19L0 1L13-18L14 50H-15Z','#1b292e')}${line(23,20,45,9,'#1f343d',4)}${circle(47,7,5,ink)}</g>`+`<g transform="translate(271 56)">${rect(0,0,112,105,'#2b715d','rx="3"')}${rect(22,19,69,64,'#c6bd81')}${rect(30,27,53,49,'#2f645b')}${Array.from({length:6},(_,i)=>line(-8,11+i*17,0,11+i*17,'#c6bd81',4)+line(112,11+i*17,121,11+i*17,'#c6bd81',4)).join('')}</g>`+line(187,53,187,155,ink,3)+rect(190,57,53,32,'#b84939')+line(190,66,243,66,'#f4ead5',4)+line(190,75,243,75,'#f4ead5',4)+rect(190,57,20,17,'#2d567f');
-
-  const monitors = () => sky('#eee5cf')+hills('#97ac9b')+rect(0,183,440,57,'#cab58c')+path('M179 158L243 97L307 159Z','#e7e7d1')+rect(192,157,103,36,'#c5cdbb')+path('M233 149L252 149L258 194H228Z','#566f6a')+rect(24,155,117,42,'#f5f4dd','rx="4"')+rect(93,127,48,37,'#f6f5df')+rect(101,133,33,22,'#548390')+circle(49,198,13,ink)+circle(120,198,13,ink)+rect(28,161,27,12,'#6e93a1')+tree(337,115,.86)+person(162,191,.8,'#647e89')+line(156,180,143,212,ink,3)+path('M154 143Q163 130 172 145Z','#a7cbd8')+path('M385 156V84L418 93V160','none','stroke="#a18058" stroke-width="4"');
-
-  const deterrent = () => sky('#dce8f0')+path('M0 193L440 173V240H0Z','#9cafad')+path('M120 187L150 62L180 187M136 137H165M130 159H171','none','stroke="#64838c" stroke-width="7"')+path('M134 187H165L157 167H143Z','#dce8f0')+`<g transform="translate(260 44)">${path('M0 4L66-10L130 4V77Q120 133 66 162Q10 132 0 77Z','#315f7a')}${path('M17 19L66 8L112 19V74Q105 113 66 140Q26 112 17 74Z','#eff1dc')}${rect(29,46,78,49,'#b34432')}${rect(50,46,9,49,'#fff2dc')}${rect(29,67,78,8,'#fff2dc')}</g>`+person(205,205,.68,ink)+person(231,205,.67,'#446171')+line(207,182,226,182,'#b5896d',4);
-
-  const clipper = () => {
-    const stars=[[18,27],[80,47],[146,18],[304,31],[404,24],[370,81],[210,58],[58,115],[429,148]];
-    return sky('#153b55')+stars.map(([x,y])=>circle(x,y,1.5,'#e4eadc')).join('')+circle(73,236,119,'#74c3d1')+circle(73,236,107,'#2e86ad')+path('M0 152L45 146L83 160L91 184L116 201L102 229L78 230L61 205L24 196L13 179L0 181Z','#a2c694')+path('M99 148Q186 191 284 139T440 100','none','stroke="#d2e9e4" stroke-width="2" stroke-dasharray="7 6"')+`<g transform="translate(273 117) rotate(-14)">${rect(-127,-20,101,39,'#426e98','stroke="#a7d4df" stroke-width="2"')}${rect(28,-20,101,39,'#426e98','stroke="#a7d4df" stroke-width="2"')}${[-104,-78,-52,51,77,103].map(x=>line(x,-19,x,18,'#a8d5dc',1)).join('')}${line(-127,0,-27,0,'#a8d5dc',1)}${line(29,0,129,0,'#a8d5dc',1)}${rect(-24,-25,49,49,'#e4b858')}${path('M-17-25Q0-60 17-25Z','#eff2db')}${line(0,-47,0,-66,'#f1d98a',2)}${line(-22,25,-39,52,'#e7bd6a',2)}</g>`+circle(404,187,25,'#d7b78d')+path('M383 174L428 181M380 188L429 196','none','stroke="#a88067" stroke-width="4"');
-  };
-
-  const scenes = {
-    mall:['Fire crews at a Kyiv shopping centre damaged in a Russian attack',mall],
-    parliament:['Indian parliament and an illustrative semicircle of seats',parliament],
-    elnino:['Warm equatorial Pacific waters, shifting rain and waves',elnino],
-    train:['An armoured passenger train leaving China',train],
-    tower:['Emergency responders below a damaged Riyadh office tower',tower],
-    court:['South Korean court building and wooden gavel',court],
-    charter:['A revised constitutional document and Ethiopian flag',charter],
-    haiti:['French assembly beside a document reviewing Haiti indemnity',haiti],
-    heat:['Sydney Opera House beneath a hot sun and thermometer',heat],
-    hearing:['A witness microphone and computer chip at a Senate hearing',hearing],
-    monitors:['A ceasefire monitoring vehicle beside a camp',monitors],
-    deterrent:['Paris landmark and shield bearing Danish flag',deterrent],
-    clipper:['Europa Clipper with solar arrays on a planned Earth gravity assist',clipper]
-  };
-  window.drawNewsScene = key => {
-    if(!scenes[key]) throw new Error(`Unknown scene: ${key}`);
-    return frame(scenes[key][0],scenes[key][1]());
+  window.drawNewsScene=key=>{
+    if(!scenes[key])throw new Error(`Unknown scene: ${key}`);
+    const [name,draw,width=600,height=260]=scenes[key],id=`news-${key}`,m=name=>`url(#${id}-${name})`;
+    return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name}"><title>${name}</title>${materials(id)}${draw(m,id)}</svg>`;
   };
 })();

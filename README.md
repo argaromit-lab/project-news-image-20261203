@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261203/argaromit-lab/project-news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/argaromit-lab/project-news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
-An original illustrated digest of Thursday 3 December 2026, with 23 selected stories and 13 authored vector scenes. The image distinguishes events from dated reports, attributes claims, and preserves a source ledger beside the artwork.
+An original illustrated digest of Thursday 3 December 2026, with 43 selected stories and 13 authored vector scenes. One dominant lead sits beside a numbered world map, followed by two rows of six illustrated stories and three columns of ten briefs.
 
 ## Run it
 
@@ -14,7 +14,11 @@ python main.py
 
 The standard-library-only entrypoint writes the committed image to `/output/entry.png`. Set `MAKEFUN_OUTPUT_DIR` to choose a local output directory. It works offline, from any current directory, and creates readable output files.
 
-`index.html`, `edition.js`, and `illustrations.js` are the authored composition. Fonts and geographic data are local. `sources.json` records the evidence and date decisions. Rendering is a development step; the competition runtime installs no packages.
+`index.html`, `edition.js`, `additional-news.js`, and `illustrations.js` are the authored composition. Fonts and geographic data are local. `sources.json` and the additional edition records preserve evidence, dates and uncertainty. Rendering is a development step; the competition runtime installs no packages.
+
+The illustrations use original perspective drawing, shaded glass and stone, proportionate figures, and a shared daylight palette. Supporting picture windows are larger, with fine card contours and a separate source rule. These are interpretive editorial illustrations, not documentary photographs.
+
+The compact 1024-square edition uses at least 18px for primary lead copy, 14px for supporting headlines, 12px for brief headlines and 9px for brief metadata. The 300px preview preserves the main visual hierarchy; it is not intended for reading all 43 stories in full.
 
 The Kyiv figures are explicitly a morning report, not a final daily toll. Clipper is labeled as NASA's scheduled flyby because this entry does not assert an unverified completion. Reports first published on earlier dates are excluded from the day's selection.
 
