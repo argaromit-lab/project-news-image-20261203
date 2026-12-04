@@ -8,8 +8,8 @@
     ...Object.fromEntries(window.ADDITIONAL_EDITION.sources.map(s=>[s.id,s.name]))
   };
   const stories = [
-    {id:1,place:'UKRAINE',category:'War',headline:'Russian strike hits Kyiv mall',caption:'4 killed, 26 hurt at 09:15 UTC. Metro station shut.',detail:'Reported by Kyiv authorities; morning toll, subject to revision. Kyiv Independent reports closure of Heroiv Dnipra station beneath the mall.',sourceId:'s01',status:'reported',scene:'mall',metric:'4 killed',metricFact:'kyiv-dead',date:'3 Dec',location:{name:'Kyiv',lon:30.52,lat:50.45},eventUtc:null,publishedUtc:'2026-12-03T09:55:00Z'},
-    {id:2,place:'INDIA',category:'Representation',headline:'India backs 850-seat house',caption:'177–65 vote. States must ratify; electoral map would change.',detail:'Upper house passes the constitutional bill; proposed expansion and new constituency boundaries are not yet in force.',sourceId:'s02',status:'confirmed',scene:'parliament',metric:'850 seats',metricFact:'india-seats',date:'3 Dec',location:{name:'Delhi',lon:77.21,lat:28.61},eventUtc:'2026-12-03T09:16:00Z',publishedUtc:'2026-12-03T10:16:26.074Z'},
+    {id:1,place:'UKRAINE',category:'War',headline:'Russian strike hits Kyiv mall',caption:'Citywide: 4 killed, 26 hurt as of 09:15 UTC.',detail:'Reported by Kyiv authorities; morning toll, subject to revision. Kyiv Independent reports closure of Heroiv Dnipra station beneath the mall.',sourceId:'s01',status:'reported',scene:'mall',metric:'4 killed',metricFact:'kyiv-dead',date:'3 Dec',location:{name:'Kyiv',lon:30.52,lat:50.45},eventUtc:null,publishedUtc:'2026-12-03T09:55:00Z'},
+    {id:2,place:'INDIA',category:'Representation',headline:'India backs 850-seat house',caption:'177–65 vote. States must ratify; electoral map would change.',detail:'Upper house passes the constitutional bill; proposed expansion and new constituency boundaries are not yet in force.',sourceId:'s02',status:'confirmed',scene:'parliament',metric:'850 seats',metricFact:'india-seats',date:'3 Dec',location:{name:'Delhi',lon:77.21,lat:28.61},eventUtc:null,publishedUtc:'2026-12-03T10:16:26.074Z'},
     {id:3,place:'GLOBAL',category:'Climate',headline:'El Niño risks spill into 2027',caption:'WMO: strongest since 1950. Heat and rainfall shifts expected.',detail:'Thursday update projects heat and rainfall impacts after a December or January peak.',sourceId:'s03',status:'official',scene:'elnino',metric:'Into 2027',metricFact:'elnino-year',date:'3 Dec',location:null,mapExclusionReason:'Global Pacific climate phenomenon, not one city.',eventUtc:null,publishedUtc:'2026-12-03T09:24:03Z'},
     {id:4,place:'CHINA',category:'Diplomacy',headline:"N. Korea's Kim heads home",caption:'China visit ends',detail:'North Korean leader: Thursday departure coverage follows earlier talks with Xi. AFP reports return train boarded in Tianjin.',sourceId:'s04',status:'reported',scene:'train',date:'3 Dec',location:{name:'Tianjin',lon:117.20,lat:39.13},eventUtc:null,publishedUtc:'2026-12-03T03:53:00Z'},
     {id:5,place:'SAUDI ARABIA',category:'Security',headline:'Riyadh tower hit',caption:'Debris hurts 4',detail:'Saudi authorities say debris followed interception of a Houthi missile.',sourceId:'s05',status:'reported',scene:'tower',date:'3 Dec',location:{name:'Riyadh',lon:46.68,lat:24.71},eventUtc:'2026-12-02T22:59:00Z',eventLocal:{date:'2026-12-03',time:'01:59',timezone:'Asia/Riyadh'},publishedUtc:null},
@@ -39,11 +39,33 @@
   const compactCaptions = {
     2:'177–65; ratification next.',3:'WMO: record since 1950.',4:'After talks with Xi.',5:'Saudi officials: 4 hurt.',6:'Five-year term finalized.',7:'Charter changes approved.',8:'French vote; Senate next.',9:'40°C forecast in the west.',10:'Nvidia CEO in the Senate.',11:'Ends December: no funds.',12:'Paris intent declaration.',13:'NASA plan: 20:14 UTC.'
   };
+  const briefDisplayTitles = {
+    12:'Denmark backs French deterrence',13:'Clipper flyby scheduled',
+    14:'Mahama urges African unity',15:'Sylhet fire kills a student',16:'4 mayors held in extortion probe',17:'González heads home from exile',18:'Jobless claims fall to 181,000',19:'Vicuña copper plan: $8.7bn',20:'M5.3 quake off Mackay coast',
+    21:'UN disability day observed',22:'EU backs Russian visa curbs',23:'Brazil enacts security reform',24:'Chess draw: Sindarov leads 5–3',25:'Coetzé: 22.13s meet record',26:'EU accuses Meta over scam ads',27:'Serbia unveils crypto arrests',28:'Syria reports deaths at Saudi drill',29:'Twitch names Gillett next CEO',30:'Hong Kong December heat record',31:'Ressa ends ICC testimony',
+    32:'Glasgow NHS restores mask rule',33:'Muhyiddin cleared on sedition',34:'India–US trade talks positive',35:'Sharif plans Friday Iran visit',36:'Gaza storm: 4,902 families hit',37:'Study traces wallaby voyages',38:'Google releases MedGemma 2',39:'UK plans public-sector ransom ban',40:'France: provisional heat record',41:'YouTube TV rises to $89.99',42:'Grid chief Slye resigns',43:'Study: EU weather losses €112bn'
+  };
+  const briefPlaces={12:'Denmark',13:'Space',14:'Ghana',15:'B’desh',16:'Mexico',17:'Venezuela',18:'US',19:'Argentina',20:'Australia',21:'UN',22:'EU',23:'Brazil',24:'Chess',25:'S. Africa',26:'EU',27:'Serbia',28:'Syria',29:'US',30:'HK',31:'ICC',32:'Scotland',33:'Malaysia',34:'Trade',35:'Pakistan',36:'Gaza',37:'Indonesia',38:'AI',39:'UK',40:'France',41:'US',42:'UK',43:'EU'};
+  const briefSources={s31:'Reuters/CNA',s37:'Cabinet Office',s38:'AFP/F24'};
+  const cardIntros = {
+    2:'The proposed lower-house ceiling rises to 850.',
+    3:'The peak is expected in December or January.',
+    4:'The visit began Tuesday; the return train is reported in Tianjin.',
+    5:'Saudi authorities link the injuries to intercepted-missile debris.',
+    6:'The conviction concerns luxury gifts for favours.',
+    7:'Abiy is due to become president in April 2027.',
+    8:'A review committee is proposed; no immediate payout.',
+    9:'Western Sydney faces forecast heat alongside fire warnings.',
+    10:'He cited supply leaks and denied deliberate diversion.',
+    11:'Monitoring ends before planned February 2027 polls.'
+  };
   stories.forEach(s => {
     if(briefTitles[s.id])s.headline=briefTitles[s.id];
     if(compactCaptions[s.id])s.caption=compactCaptions[s.id];
+    if(cardIntros[s.id])s.cardIntro=cardIntros[s.id];
     if(s.id===10)s.headline='Huang: chips were smuggled';
     s.source = sourceNames[s.sourceId];
+    if(s.id>=12){s.briefTitle=briefDisplayTitles[s.id]||s.headline;s.briefPlace=briefPlaces[s.id]||s.place;s.briefSource=briefSources[s.sourceId]||s.source;s.statusCode=s.status[0].toUpperCase();}
     if(s.id>13) s.mapExclusionReason='Compact brief; numbered map locates the illustrated deck.';
   });
   window.EDITION = {
@@ -66,23 +88,24 @@
       {id:'quake',value:5.3,unit:'magnitude',display:'5.3',storyId:20}
     ],
     map:{projection:'equirectangular',bounds:{west:-180,east:180,north:85,south:-60},viewport:{x:8,y:8,width:432,height:174},source:'Natural Earth 1:110m land; public domain'},
-    timeline:[{time:'02:57',text:'Mackay quake report',storyId:20},{time:'09:16',text:'India upper-house vote',storyId:2},{time:'13:30',text:'U.S. claims release',storyId:18},{time:'20:14',text:'Clipper scheduled',storyId:13}]
+    timeline:[{time:'02:57',text:'Mackay quake report',storyId:20},{time:'09:24',text:'WMO El Niño report',storyId:3},{time:'13:30',text:'U.S. claims release',storyId:18},{time:'20:14',text:'Clipper scheduled',storyId:13}]
   };
   const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const text = (s,field,tag='span',extra='') => `<${tag} data-copy-key="story:${s.id}:${field}" ${extra}>${escape(s[field])}</${tag}>`;
   const badge = s => text(s,'status','span',`class="status ${s.status}"`);
   const credit = s => `<div class="credit"><span data-source-id="${s.sourceId}" data-story-id="${s.id}">${escape(s.source)}</span><span class="credit-date">${escape(s.date)}</span></div>`;
   const card = (s,lead) => `<article class="story ${lead?'lead':'medium'}" ${lead?'data-lead-card="true"':'data-card="medium"'} data-story-id="${s.id}">
-    ${lead?`<div class="story-top"><span class="place"><span class="number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span> ${escape(s.place)}</span>${badge(s)}</div>`:''}
+    ${lead?`<div class="story-top"><span class="place"><span class="number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span> ${escape(s.place)}</span>${badge(s)}</div>`:`<div class="story-top"><span class="place">${escape(String(s.place).toUpperCase())}</span><span class="category">${escape(s.category)}</span></div>`}
     <div class="scene">${window.drawNewsScene(s.scene)}${lead?`<div class="metric" data-essential data-fact-label="${s.metricFact}">${escape(s.metric)}</div>`:`<span class="scene-number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span>`}</div>
     ${text(s,'headline','h2',lead?'data-essential':'')}
     ${text(s,'caption','p',`class="caption" ${lead?'data-essential':''}`)}
+    ${!lead&&s.cardIntro?text(s,'cardIntro','p','class="card-intro" data-card-context'):''}
     ${lead?credit(s):`<div class="credit"><span data-source-id="${s.sourceId}" data-story-id="${s.id}">${escape(s.source)}</span>${badge(s)}</div>`}
   </article>`;
   const mainLead=stories[0];
   document.getElementById('lead-stories').innerHTML=`<article class="story lead" data-lead-card="true" data-story-id="1"><div class="scene lead-scene">${window.drawNewsScene(mainLead.scene)}<div class="metric" data-essential>${escape(mainLead.metric)}</div></div><div class="lead-copy"><div class="story-top"><span class="place"><span class="number" data-story-number="1">01</span> UKRAINE · WAR</span>${badge(mainLead)}</div>${text(mainLead,'headline','h2','data-essential')}${text(mainLead,'caption','p','class="caption" data-essential')}${credit(mainLead)}</div></article>`;
-  document.getElementById('secondary-stories').innerHTML=stories.slice(1,13).map(s=>card(s,false)).join('');
-  document.getElementById('briefs').innerHTML=stories.slice(13).map(s=>`<article class="brief" data-lead-card="brief" data-story-id="${s.id}" title="${escape(s.detail)}"><span class="brief-number" data-story-number="${s.id}">${s.id}</span><div class="brief-copy">${text(s,'headline','span','class="brief-headline"')}<div class="brief-meta"><span class="brief-place">${escape(s.place)}</span><span class="brief-source" data-source-id="${s.sourceId}" data-story-id="${s.id}">${escape(s.source)}</span>${badge(s)}</div></div></article>`).join('');
+   document.getElementById('secondary-stories').innerHTML=stories.slice(1,11).map(s=>card(s,false)).join('');
+   document.getElementById('briefs').innerHTML=stories.slice(11).map(s=>`<article class="brief" data-lead-card="brief" data-story-id="${s.id}" title="${escape(`${s.headline}. ${s.detail}`)}"><span class="brief-number" data-story-number="${s.id}">${String(s.id).padStart(2,'0')}</span><div class="brief-copy">${text(s,'briefTitle','span',`class="brief-headline" aria-label="${escape(s.headline)}"`)}<div class="brief-meta">${text(s,'briefPlace','span',`class="brief-place" title="${escape(s.place)}"`)}<span class="brief-source" data-source-id="${s.sourceId}" data-story-id="${s.id}" data-copy-key="story:${s.id}:briefSource" title="${escape(s.source)}">${escape(s.briefSource)}</span>${text(s,'statusCode','span',`class="status ${s.status}" aria-label="${escape(s.status)}" title="${escape(s.status)}"`)}</div></div></article>`).join('');
   document.getElementById('timeline-items').innerHTML=window.EDITION.timeline.map(t=>`<span><b>${t.time}</b> ${escape(t.text)}</span>`).join('');
   document.querySelectorAll('[data-story-count]').forEach(el=>{el.textContent=stories.length;el.dataset.storyCount=stories.length;});
   window.renderEditionMap = data => {
